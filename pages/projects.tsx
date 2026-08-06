@@ -1,4 +1,3 @@
-import Head from "next/head";
 import { useState } from "react";
 
 import { motion } from "framer-motion";
@@ -29,8 +28,7 @@ const Projects = () => {
   };
   return (
     <motion.div
-      className="px-5 py-2 overflow-y-scroll"
-      style={{ height: "65vh" }}
+      className="flex-1 px-5 py-2 overflow-y-auto min-h-[70vh] lg:min-h-[78vh] xl:min-h-[84vh] 2xl:min-h-[88vh]"
       variants={routerAnimation}
       initial="initial"
       animate="animate"
@@ -50,9 +48,9 @@ const Projects = () => {
       >
         {projects.map((project) => (
           <motion.div
-            className="col-span-12 p-2 bg-gray-200 rounded-lg sm:col-span-6 lg:col-span-4 dark:bg-dark-200"
+            className="col-span-12 p-2 bg-gray-200 rounded-lg sm:col-span-6 lg:col-span-4 xl:col-span-3 dark:bg-dark-200"
             variants={fadeInUp}
-            key={project.name}
+            key={project.id}
           >
             <ProjectCard
               project={project}
