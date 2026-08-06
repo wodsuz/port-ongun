@@ -3,7 +3,7 @@ import { FaServer, FaSlack } from "react-icons/fa";
 import { AiOutlineAntDesign, AiOutlineApi } from "react-icons/ai";
 import { CgPerformance } from "react-icons/cg";
 import { HiOutlineDocumentText } from "react-icons/hi";
-import { MdDeveloperMode, MdEdit } from "react-icons/md";
+import { MdEdit } from "react-icons/md";
 import { BsCircleFill } from "react-icons/bs";
 import { VscVscode } from "react-icons/vsc";
 import { IProject, IService, ISkill } from "./type";
@@ -37,50 +37,51 @@ import {
 export const services: IService[] = [
   {
     Icon: RiComputerLine,
-    title: "Front-end Development",
+    title: "Front-end & product UI",
     about:
-      "Able to build a user-friendly, responsive and scalable SPA using <b> HTML</b>,<b>CSS</b> and <b>React.js</b> ",
+      "Build responsive, production-ready apps with <b>Next.js</b>, <b>React</b>, <b>TypeScript</b>, and <b>Tailwind CSS</b> — from company sites to SaaS dashboards and marketplaces.",
   },
   {
     Icon: FaServer,
-    title: "Backend  Development",
+    title: "Automation & scripting",
     about:
-      "Handle automation, web-testing, web scrapping with <b> Python, Selenium </b> and other popular frameworks",
+      "Ship browser and workflow automation with <b>Python</b>, <b>Selenium</b>, and custom tooling — including job-apply products like Apllie / Automated Bots.",
   },
   {
     Icon: AiOutlineApi,
-    title: "API Integration",
+    title: "APIs & integrations",
     about:
-      "Experience with browser APIs and optimizing front end performance. Work closely with backend developers to maximize retrieving data process from API's.",
+      "Connect front ends to APIs and third-party systems, optimize data flow, and support stacks involving <b>HubSpot</b>, <b>Salesforce</b>, Slack, and LiveChat.",
   },
   {
-    Icon: MdDeveloperMode,
-    title: "Competitive Coder",
-    about: "A daily problem solver in <b>HackerRank</b>  and <b>Coursera</b> ",
+    Icon: SiEthereum,
+    title: "Web3 & blockchain apps",
+    about:
+      "Experience with crypto/Web3 product work: MetaMask flows, helper scripts, and <b>ERC-20 / ERC-721</b> token integrations for play-to-earn and NFT experiences.",
   },
   {
     Icon: AiOutlineAntDesign,
-    title: "UI/UX designer",
+    title: "UI / UX & engineering tools",
     about:
-      "Interactive user interface design using <b>Qt editor</b> and  <b>Kiyvmd</b>. Moreover, mock-up designs preparation with <b> Figma </b>and<b> Frammer </b> ",
+      "Design interactive interfaces with <b>Figma</b>, plus engineering-side UI work in <b>Qt</b> and <b>KivyMD</b>, and CAD/script automation from earlier electrical engineering roles.",
   },
   {
     Icon: CgPerformance,
-    title: "Performance Improvement",
+    title: "Performance & maintenance",
     about:
-      "Perform regular site maintenance and optimization of web pages for maximum speed, scalability, and the best user experience",
+      "Improve speed, scalability, and reliability of existing web apps — modernizing older codebases while keeping delivery practical for clients and teams.",
   },
   {
     Icon: HiOutlineDocumentText,
-    title: "Technical Documentation preparation",
+    title: "Support & documentation",
     about:
-      "Produce documentation for the work done so support and other members of the team understand the changes to the product",
+      "As a Senior Customer Support Engineer, translate product issues into clear fixes and docs so clients, support, and engineering stay aligned.",
   },
   {
     Icon: RiTeamLine,
-    title: "Work in team / scrum & gti enviroment",
+    title: "Remote teamwork & delivery",
     about:
-      "Familiar scrum concepts and had experience working in a team environment. Native in English, collaborative spirit and the ability to work effectively with a team ",
+      "Comfortable in scrum/git environments across remote US and European teams. Strong English communication and collaborative delivery from concept to launch.",
   },
 ];
 

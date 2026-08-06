@@ -4,28 +4,79 @@ import { fadeInUp, stagger, routerAnimation } from "../animations";
 import ServiceCard from "../components/ServiceCard";
 import { services } from "../data";
 
+const highlights = [
+  { label: "Experience", value: "7+ years" },
+  { label: "Focus", value: "Full-stack & automation" },
+  { label: "Based in", value: "Poland, Europe" },
+  { label: "Stack", value: "Next.js · React · Python" },
+];
+
 const index: NextPage = () => {
   return (
     <motion.div
-      className="flex flex-col flex-grow px-6 pt-1 "
+      className="flex flex-col flex-grow px-6 pt-1 overflow-y-auto"
       variants={routerAnimation}
       initial="initial"
       animate="animate"
       exit="exit"
     >
-      <h5 className="my-3 text-lg font-medium text-justify">
-        Electrical and electronics engineering bachelor’s degree, Automation and
-        Robotics engineering master’s degree, as of now, I am focused on machine
-        learning and web application development. I have 5+ years of ECMAScript
-        work experience and knowledge on Java & Python. Focusing on responsive,
-        web and mobile applications by using new, promising frameworks. I have
-        huge interest on following new technologies, innovations and
-        implementing them on older outdated applications.
+      <h5 className="my-3 text-lg font-medium text-justify leading-relaxed">
+        Software & web developer with an engineering foundation — BSc in
+        Electrical and Electronics Engineering and MSc in Mechatronics,
+        Robotics and Automation Engineering from Poznan University of
+        Technology, plus an Erasmus semester at Lodz University of Technology.
+        Based in Poland, I build production web products, automation tools, and
+        client platforms with{" "}
+        <span className="font-semibold text-primary">Next.js</span>,{" "}
+        <span className="font-semibold text-primary">React</span>,{" "}
+        <span className="font-semibold text-primary">TypeScript</span>, and{" "}
+        <span className="font-semibold text-primary">Python</span>.
       </h5>
-      <div className="flex-grow p-4 mt-5 bg-gray-100 dark:bg-dark-100 ">
+
+      <p className="mb-3 text-base text-justify leading-relaxed text-gray-700 dark:text-gray-300">
+        Currently Senior Customer Support Engineer at Web Scribble (USA,
+        remote), helping organizations ship and support web products with tools
+        like HubSpot, Salesforce, Slack, and LiveChat — while also delivering
+        responsive single-page applications. Previously a JavaScript & full-stack
+        developer at Digital Strategies, working on cryptocurrency, blockchain,
+        and Web3 experiences including MetaMask flows and ERC-20 / ERC-721
+        integrations. Earlier roles at Arimed combined UI design, ECMAScript CAD
+        tooling, and electrical engineering automation.
+      </p>
+
+      <p className="mb-2 text-base text-justify leading-relaxed text-gray-700 dark:text-gray-300">
+        Across freelance and product work since 2018, I have shipped company
+        sites, marketplaces, mentorship platforms, job-automation products
+        (Apllie / Automated Bots), dashboards, and SaaS-style apps. I care about
+        modern frameworks, clean UX, and upgrading older systems with practical,
+        maintainable technology.
+      </p>
+
+      <motion.div
+        className="grid grid-cols-2 gap-3 my-4 md:grid-cols-4"
+        variants={stagger}
+        initial="initial"
+        animate="animate"
+      >
+        {highlights.map((item) => (
+          <motion.div
+            key={item.label}
+            variants={fadeInUp}
+            className="px-3 py-3 text-center bg-gray-100 rounded-xl dark:bg-dark-200"
+          >
+            <p className="text-xs tracking-wide uppercase text-gray-500 dark:text-gray-400">
+              {item.label}
+            </p>
+            <p className="mt-1 text-sm font-semibold md:text-base">
+              {item.value}
+            </p>
+          </motion.div>
+        ))}
+      </motion.div>
+
+      <div className="flex-grow p-4 mt-2 bg-gray-100 dark:bg-dark-100 ">
         <h4 className="my-1 text-xl font-semibold tracking-wide">
-          {" "}
-          Responsibilities{" "}
+          What I bring
         </h4>
         <motion.div
           className="grid gap-6 my-3 md:grid-cols-2"
