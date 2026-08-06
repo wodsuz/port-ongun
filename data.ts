@@ -1,10 +1,11 @@
 import { RiComputerLine, RiTeamLine } from "react-icons/ri";
-import { FaServer } from "react-icons/fa";
+import { FaServer, FaSlack } from "react-icons/fa";
 import { AiOutlineAntDesign, AiOutlineApi } from "react-icons/ai";
 import { CgPerformance } from "react-icons/cg";
 import { HiOutlineDocumentText } from "react-icons/hi";
-import { MdDeveloperMode } from "react-icons/md";
+import { MdDeveloperMode, MdEdit } from "react-icons/md";
 import { BsCircleFill } from "react-icons/bs";
+import { VscVscode } from "react-icons/vsc";
 import { IProject, IService, ISkill } from "./type";
 import {
   SiPython,
@@ -14,20 +15,17 @@ import {
   SiNodedotjs,
   SiTypescript,
   SiHtml5,
-  SiCss3,
+  SiCss,
   SiBootstrap,
   SiSass,
   SiTailwindcss,
-  SiVisualstudio,
   SiFirefoxbrowser,
-  SiCkeditor4,
   SiEclipseide,
   SiAutodesk,
   SiSelenium,
   SiHubspot,
   SiAsana,
   SiJira,
-  SiSlack,
   SiMongodb,
   SiExpress,
   SiEthereum,
@@ -130,7 +128,7 @@ export const languages: ISkill[] = [
   {
     name: "CS3",
     level: "90%",
-    Icon: SiCss3,
+    Icon: SiCss,
   },
   {
     name: "Bootstrap",
@@ -169,7 +167,7 @@ export const tools: ISkill[] = [
   {
     name: "VS Code",
     level: "80%",
-    Icon: SiVisualstudio,
+    Icon: VscVscode,
   },
   {
     name: "Browser Console",
@@ -184,7 +182,7 @@ export const tools: ISkill[] = [
   {
     name: "QT Editor",
     level: "50%",
-    Icon: SiCkeditor4,
+    Icon: MdEdit,
   },
   {
     name: "Eclipse IDE",
@@ -217,7 +215,7 @@ export const tools: ISkill[] = [
   {
     name: "Slack",
     level: "90%",
-    Icon: SiSlack,
+    Icon: FaSlack,
   },
 
   {

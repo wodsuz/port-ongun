@@ -32,9 +32,10 @@ const ProjectCard: FunctionComponent<{
         alt={name}
         className="cursor-pointer"
         onClick={() => setShowDetail(id)}
-        layout="responsive"
-        height="150"
-        width="300"
+        height={150}
+        width={300}
+        sizes="100vw"
+        style={{ width: "100%", height: "auto" }}
       />
       {/* <img
         src={image_path}
@@ -55,9 +56,10 @@ const ProjectCard: FunctionComponent<{
               <Image
                 src={image_path}
                 alt={name}
-                layout="responsive"
-                height="150"
-                width="300"
+                height={150}
+                width={300}
+                sizes="100vw"
+                style={{ width: "100%", height: "auto" }}
               />
             </motion.div>
 

@@ -1,4 +1,6 @@
-export const fadeInUp = {
+import type { Variants } from "framer-motion";
+
+export const fadeInUp: Variants = {
   initial: {
     opacity: 0,
     y: 60,
@@ -9,7 +11,7 @@ export const fadeInUp = {
   },
 };
 
-export const routerAnimation = {
+export const routerAnimation: Variants = {
   initial: {
     opacity: 0,
   },
@@ -29,7 +31,7 @@ export const routerAnimation = {
   },
 };
 
-export const stagger = {
+export const stagger: Variants = {
   initial: {},
   animate: {
     transition: {

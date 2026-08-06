@@ -1,3 +1,4 @@
+import type { AppProps } from "next/app";
 import Navbar from "../components/Navbar";
 import Sidebar from "../components/Sidebar";
 import "../styles/globals.css";
@@ -7,7 +8,7 @@ import { AnimatePresence } from "framer-motion";
 import { Analytics } from "@vercel/analytics/react";
 import { GoogleAnalytics } from "nextjs-google-analytics";
 
-function MyApp({ Component, pageProps, router }) {
+function MyApp({ Component, pageProps, router }: AppProps) {
   return (
     <ThemeProvider attribute="class">
       <GoogleAnalytics
@@ -25,7 +26,7 @@ function MyApp({ Component, pageProps, router }) {
           {/* //!navbar */}
           <Navbar />
           {/* //!about */}
-          <AnimatePresence exitBeforeEnter>
+          <AnimatePresence mode="wait">
             <Component {...pageProps} key={router.route} />
           </AnimatePresence>
         </div>

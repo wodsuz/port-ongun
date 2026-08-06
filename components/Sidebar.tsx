@@ -1,4 +1,3 @@
-import Link from "next/link";
 import Image from "next/image";
 import { useTheme } from "next-themes";
 
@@ -31,12 +30,12 @@ const Sidebar = () => {
           <Image
             src={img_path}
             alt="avatar"
-            className="mx-auto rounded-full"
-            layout="responsive"
-            quality="100"
-            height="50px"
-            width="50px"
-            objectFit="cover"
+            className="mx-auto rounded-full object-cover"
+            quality={100}
+            height={50}
+            width={50}
+            sizes="100vw"
+            style={{ width: "100%", height: "auto" }}
           />
         </div>
       </div>
