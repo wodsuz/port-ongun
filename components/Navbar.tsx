@@ -30,12 +30,12 @@ const Navbar = () => {
     else if (pathname === "/payment" || pathname === "/pay") setActive("Payment");
   }, [pathname]);
   return (
-    <div className="flex items-center justify-between px-5 py-3 my-3">
-      <span className="text-xl font-bold border-b-2 md:text-2xl border-primary">
+    <div className="flex items-center justify-between gap-2 px-3 py-3 my-2 sm:px-5 sm:my-3">
+      <span className="text-lg font-bold border-b-2 sm:text-xl md:text-2xl border-primary">
         {active}
       </span>
 
-      <div className="flex text-base font-normal md:text-xl">
+      <div className="flex text-sm font-normal sm:text-base md:text-xl">
         <NavItem active={active} setActive={setActive} name="About" route="/" />
         <NavItem
           active={active}

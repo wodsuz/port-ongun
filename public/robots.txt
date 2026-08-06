@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /payment
+Disallow: /pay
+Disallow: /api/
+
+Sitemap: https://www.ongundemirag.com/sitemap.xml

@@ -2,11 +2,8 @@ import Bar from "../components/Bar";
 import { languages, tools } from "../data";
 import { motion } from "framer-motion";
 import { fadeInUp, routerAnimation } from "../animations";
-import Head from "next/head";
-import { Getday } from "../components/getday";
-
 const resume = () => (
-  <div className="px-6 py-2">
+  <div className="px-4 py-2 overflow-y-auto sm:px-6 min-h-0 h-[65vh] lg:h-[calc(100vh-9rem)]">
     {/*  education & experience  */}
 
     <div className="grid gap-2 md:grid-cols-2">

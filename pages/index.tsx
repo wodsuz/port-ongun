@@ -14,13 +14,13 @@ const highlights = [
 const index: NextPage = () => {
   return (
     <motion.div
-      className="flex flex-col flex-grow px-6 pt-1 overflow-y-auto"
+      className="flex flex-col flex-grow min-h-0 px-4 pt-1 overflow-y-auto sm:px-6"
       variants={routerAnimation}
       initial="initial"
       animate="animate"
       exit="exit"
     >
-      <h5 className="my-3 text-lg font-medium text-justify leading-relaxed">
+      <h5 className="my-3 text-base font-medium leading-relaxed text-left sm:text-lg sm:text-justify">
         Software & web developer with an engineering foundation — BSc in
         Electrical and Electronics Engineering and MSc in Mechatronics,
         Robotics and Automation Engineering from Poznan University of
@@ -33,7 +33,7 @@ const index: NextPage = () => {
         <span className="font-semibold text-primary">Python</span>.
       </h5>
 
-      <p className="mb-3 text-base text-justify leading-relaxed text-gray-700 dark:text-gray-300">
+      <p className="mb-3 text-sm leading-relaxed text-left text-gray-700 sm:text-base sm:text-justify dark:text-gray-300">
         Currently Senior Customer Support Engineer at Web Scribble (USA,
         remote), helping organizations ship and support web products with tools
         like HubSpot, Salesforce, Slack, and LiveChat — while also delivering
@@ -44,7 +44,7 @@ const index: NextPage = () => {
         tooling, and electrical engineering automation.
       </p>
 
-      <p className="mb-2 text-base text-justify leading-relaxed text-gray-700 dark:text-gray-300">
+      <p className="mb-2 text-sm leading-relaxed text-left text-gray-700 sm:text-base sm:text-justify dark:text-gray-300">
         Across freelance and product work since 2018, I have shipped company
         sites, marketplaces, mentorship platforms, job-automation products
         (Apllie / Automated Bots), dashboards, and SaaS-style apps. I care about
@@ -53,7 +53,7 @@ const index: NextPage = () => {
       </p>
 
       <motion.div
-        className="grid grid-cols-2 gap-3 my-4 md:grid-cols-4"
+        className="grid grid-cols-2 gap-2 my-4 sm:gap-3 md:grid-cols-4"
         variants={stagger}
         initial="initial"
         animate="animate"
@@ -74,7 +74,7 @@ const index: NextPage = () => {
         ))}
       </motion.div>
 
-      <div className="flex-grow p-4 mt-2 bg-gray-100 dark:bg-dark-100 ">
+      <div className="flex-grow mt-2">
         <h4 className="my-1 text-xl font-semibold tracking-wide">
           What I bring
         </h4>

@@ -25,21 +25,21 @@ const Sidebar = () => {
 
   return (
     <div>
-      <div className="w-28 aspect-square mx-auto p-1 rounded-full bg-gradient-to-tr from-[#7928ca] to-[#ff0080] sm:w-36 md:w-40 lg:w-[90%] lg:max-w-[220px] xl:max-w-[240px] 2xl:max-w-[260px]">
-        <div className="relative w-full h-full overflow-hidden rounded-full bg-gray-300 dark:bg-dark-200 shadow-md">
+      <div className="w-[86%] max-w-[320px] aspect-square mx-auto p-1.5 rounded-full bg-gradient-to-tr from-[#7928ca] to-[#ff0080] sm:w-[74%] sm:max-w-[340px] md:w-[56%] md:max-w-[360px] lg:w-full lg:max-w-none">
+        <div className="relative w-full h-full overflow-hidden rounded-full bg-gray-300 shadow-lg dark:bg-dark-200">
           <Image
             src={img_path}
-            alt="avatar"
+            alt="Ongun Demirağ profile photo"
             fill
             className="object-cover object-center rounded-full"
             quality={100}
-            sizes="(max-width: 640px) 112px, (max-width: 768px) 144px, (max-width: 1024px) 160px, 260px"
+            sizes="(max-width: 1023px) 360px, 300px"
             priority
           />
         </div>
       </div>
 
-      <h3 className="my-4 text-3xl font-medium font-kaushan">
+      <h3 className="my-3 text-2xl font-medium sm:my-4 sm:text-3xl font-kaushan">
         <span> Ongun Demirağ </span>{" "}
       </h3>
 

@@ -7,8 +7,6 @@ import { fadeInUp, routerAnimation, stagger } from "../animations";
 import ProjectCard from "../components/ProjectCard";
 import ProjectsNavbar from "../components/ProjectsNavbar";
 import { projects as projectsData } from "../data";
-import { Getday } from "../components/getday";
-
 const Projects = () => {
   const [projects, setprojects] = useState(projectsData);
   const [active, setActive] = useState("all");
@@ -28,14 +26,12 @@ const Projects = () => {
   };
   return (
     <motion.div
-      className="flex-1 min-h-0 px-5 py-2 overflow-y-auto h-[65vh] lg:h-[calc(100vh-9rem)]"
+      className="flex-1 min-h-0 px-3 py-2 overflow-y-auto sm:px-5 h-[65vh] lg:h-[calc(100vh-9rem)]"
       variants={routerAnimation}
       initial="initial"
       animate="animate"
       exit="exit"
     >
-      <Getday />
-
       <ProjectsNavbar
         handlerFilterCategory={handlerfilterCategory}
         active={active}
