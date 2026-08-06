@@ -28,7 +28,7 @@ const Projects = () => {
   };
   return (
     <motion.div
-      className="flex-1 px-5 py-2 overflow-y-auto min-h-[70vh] lg:min-h-[78vh] xl:min-h-[84vh] 2xl:min-h-[88vh]"
+      className="flex-1 min-h-0 px-5 py-2 overflow-y-auto h-[65vh] lg:h-[calc(100vh-9rem)]"
       variants={routerAnimation}
       initial="initial"
       animate="animate"

@@ -1,4 +1,4 @@
-import { FunctionComponent, useState } from "react";
+import { FunctionComponent } from "react";
 import { AiFillGithub, AiFillProject } from "react-icons/ai";
 import { MdClose } from "react-icons/md";
 import { IProject } from "../type";
@@ -15,7 +15,6 @@ const ProjectCard: FunctionComponent<{
   project: {
     name,
     image_path,
-    category,
     deployed_url,
     description,
     github_url,
@@ -27,39 +26,35 @@ const ProjectCard: FunctionComponent<{
 }) => {
   return (
     <div>
-      <Image
-        src={image_path}
-        alt={name}
-        className="cursor-pointer"
+      <button
+        type="button"
+        className="relative block w-full overflow-hidden rounded-md cursor-pointer aspect-[16/10] bg-gray-300 dark:bg-dark-100"
         onClick={() => setShowDetail(id)}
-        height={150}
-        width={300}
-        sizes="100vw"
-        style={{ width: "100%", height: "auto" }}
-      />
-      {/* <img
-        src={image_path}
-        alt={name}
-        className="cursor-pointer"
-        onClick={() => setShowDetail(true)}
-      /> */}
+        aria-label={`Open ${name} details`}
+      >
+        <Image
+          src={image_path}
+          alt={name}
+          fill
+          className="object-cover object-top"
+          sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw"
+        />
+      </button>
       <p className="my-2 text-center">{name}</p>
 
       {showDetail === id && (
         <div className="absolute top-0 left-0 z-10 grid w-full h-auto p-2 text-black bg-gray-100 rounded-lg md:p-10 md:grid-cols-2 gap-x-12 dark:text-white dark:bg-dark-100">
           <motion.div variants={stagger} initial="initial" animate="animate">
-            {/* <img src={image_path} alt={name} /> */}
             <motion.div
               variants={fadeInUp}
-              className="border-4 border-gray-100"
+              className="relative w-full overflow-hidden border-4 border-gray-100 aspect-[16/10]"
             >
               <Image
                 src={image_path}
                 alt={name}
-                height={150}
-                width={300}
-                sizes="100vw"
-                style={{ width: "100%", height: "auto" }}
+                fill
+                className="object-cover object-top"
+                sizes="(max-width: 768px) 100vw, 50vw"
               />
             </motion.div>
 

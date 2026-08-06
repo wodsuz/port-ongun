@@ -22,7 +22,7 @@ function MyApp({ Component, pageProps, router }: AppProps) {
           {/* //!sidebar */}
           <Sidebar />
         </div>
-        <div className="flex flex-col col-span-12 overflow-hidden bg-white rounded-2xl lg:col-span-9 dark:bg-dark-500 lg:min-h-[calc(100vh-2rem)]">
+        <div className="flex flex-col col-span-12 overflow-hidden bg-white rounded-2xl lg:col-span-9 dark:bg-dark-500 lg:h-[calc(100vh-2rem)]">
           {/* //!navbar */}
           <Navbar />
           {/* //!about */}

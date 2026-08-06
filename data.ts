@@ -265,6 +265,17 @@ export const projects: IProject[] = [
     key_techs: ["Next.js", "Python", "Selenium", "Automation", "Chrome extension"],
   },
   {
+    id: 22,
+    name: "Automated Bots",
+    image_path: "/images/Projectshots/automatedbots.png",
+    deployed_url: "https://www.automated-bots.com/",
+    github_url: "https://github.com/wodsuz/EasyApplyJobsBot",
+    category: ["Next", "Node", "Tailwind CSS", "UI", "TypeScript", "Python"],
+    description:
+      "Automated Bots brand site for Python/Selenium automation tools — now evolved into Apllie with faster targeting and more features.",
+    key_techs: ["Next.js", "Automation", "Rebrand", "Apllie"],
+  },
+  {
     id: 4,
     name: "ePassport NFT",
     description:
@@ -288,14 +299,14 @@ export const projects: IProject[] = [
   },
   {
     id: 6,
-    name: "Mentor Platform",
+    name: "MentorConnect",
     description:
-      "Mentorship platform application deployed on Vercel for connecting mentors and mentees.",
+      "MentorConnect connects travelers with local mentors worldwide for housing, visa, city setup, banking, and career help.",
     image_path: "/images/Projectshots/mentorplatform.png",
-    deployed_url: "https://mentor-platform.vercel.app/",
+    deployed_url: "https://mentor-platform-ten.vercel.app/",
     github_url: "https://github.com/wodsuz/mentor-platform",
-    category: ["React", "Next", "UI"],
-    key_techs: ["Next.js", "React", "Vercel"],
+    category: ["React", "Next", "UI", "TypeScript", "API"],
+    key_techs: ["Next.js", "React", "Mentorship", "Maps", "Auth"],
   },
   {
     id: 7,
@@ -332,14 +343,14 @@ export const projects: IProject[] = [
   },
   {
     id: 10,
-    name: "BizMatch",
+    name: "Bizmtch",
     description:
-      "Business matching platform connecting companies with opportunities, backed by API and modern web tooling.",
+      "Bizmtch lists companies from Maps in the browser, enriches contacts, and helps sales teams build pipeline without manual copy-paste.",
     image_path: "/images/Projectshots/bizmtch.png",
-    deployed_url: "https://bizmatch.vercel.app/",
+    deployed_url: "https://bizmtch-nine.vercel.app/en",
     github_url: "https://github.com/wodsuz/bizmtch",
     category: ["React", "Next", "UI", "API", "TypeScript"],
-    key_techs: ["React", "API", "Supabase", "Matching platform"],
+    key_techs: ["Next.js", "Maps listing", "Chrome extension", "Lead pipeline"],
   },
   {
     id: 11,
@@ -466,17 +477,6 @@ export const projects: IProject[] = [
     key_techs: ["React", "Next.js", "TypeScript", "Framer Motion"],
   },
   {
-    id: 22,
-    name: "Automated bots landing page",
-    image_path: "/images/Projectshots/automatedbots.png",
-    deployed_url: "https://www.automatedbots.tk/",
-    github_url: "",
-    category: ["Next", "Node", "Tailwind CSS", "UI", "TypeScript"],
-    description:
-      "Landing and product pages for Python/Selenium automation bots.",
-    key_techs: ["Next.js", "TypeScript", "Tailwind CSS", "Automation"],
-  },
-  {
     id: 23,
     name: "Consultancy company website (ongoing)",
     image_path: "/images/Projectshots/sarpconsult.png",
@@ -486,6 +486,17 @@ export const projects: IProject[] = [
     description:
       "Responsive consultancy company website with contact information.",
     key_techs: ["Next.js", "TypeScript", "Company site"],
+  },
+  {
+    id: 27,
+    name: "Kzy Rubber",
+    image_path: "/images/Projectshots/kzyrubber.png",
+    deployed_url: "https://kzy-rubber.vercel.app/",
+    github_url: "https://github.com/wodsuz/kzy-rubber",
+    category: ["React", "Next", "UI", "Tailwind CSS"],
+    description:
+      "Industrial rubber company website showcasing products, careers, and contact with a product-focused landing experience.",
+    key_techs: ["Next.js", "Company site", "Products", "Careers"],
   },
   {
     id: 24,

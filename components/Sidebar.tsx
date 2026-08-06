@@ -25,17 +25,16 @@ const Sidebar = () => {
 
   return (
     <div>
-      <div className="p-1 rounded-full bg-gradient-to-tr from-[#7928ca] to-[#ff0080]">
-        <div className="p-1 bg-gray-300 rounded-full dark:bg-dark-200">
+      <div className="w-24 h-24 mx-auto p-[3px] rounded-full bg-gradient-to-tr from-[#7928ca] to-[#ff0080]">
+        <div className="relative w-full h-full overflow-hidden rounded-full bg-gray-300 dark:bg-dark-200">
           <Image
             src={img_path}
             alt="avatar"
-            className="mx-auto rounded-full object-cover"
+            fill
+            className="object-cover object-center rounded-full"
             quality={100}
-            height={50}
-            width={50}
-            sizes="100vw"
-            style={{ width: "100%", height: "auto" }}
+            sizes="96px"
+            priority
           />
         </div>
       </div>
