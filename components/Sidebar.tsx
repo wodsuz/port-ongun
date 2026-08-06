@@ -25,7 +25,7 @@ const Sidebar = () => {
 
   return (
     <div>
-      <div className="w-24 h-24 mx-auto p-[3px] rounded-full bg-gradient-to-tr from-[#7928ca] to-[#ff0080]">
+      <div className="w-[85%] max-w-[200px] aspect-square mx-auto p-1 rounded-full bg-gradient-to-tr from-[#7928ca] to-[#ff0080]">
         <div className="relative w-full h-full overflow-hidden rounded-full bg-gray-300 dark:bg-dark-200">
           <Image
             src={img_path}
@@ -33,7 +33,7 @@ const Sidebar = () => {
             fill
             className="object-cover object-center rounded-full"
             quality={100}
-            sizes="96px"
+            sizes="200px"
             priority
           />
         </div>
