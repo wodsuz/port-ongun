@@ -6,7 +6,6 @@ import "../styles/globals.css";
 
 import { ThemeProvider } from "next-themes";
 import { AnimatePresence } from "framer-motion";
-import { Analytics } from "@vercel/analytics/react";
 import { GoogleAnalytics } from "nextjs-google-analytics";
 
 function MyApp({ Component, pageProps, router }: AppProps) {
@@ -29,7 +28,6 @@ function MyApp({ Component, pageProps, router }: AppProps) {
           </AnimatePresence>
         </div>
       </div>
-      <Analytics />
     </ThemeProvider>
   );
 }
