@@ -6,7 +6,7 @@ module.exports = {
   darkMode: "class",
   theme: {
     fontFamily: {
-      kaushan: ["Kaushan Script"],
+      kaushan: ["var(--font-kaushan)", "cursive"],
     },
     boxShadow: {
       "custom-light": " 0 0 10px #313131",

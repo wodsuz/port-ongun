@@ -3,14 +3,18 @@ import Navbar from "../components/Navbar";
 import Sidebar from "../components/Sidebar";
 import { Getday } from "../components/getday";
 import "../styles/globals.css";
+import { Kaushan_Script } from "next/font/google";
 
 import { ThemeProvider } from "next-themes";
 import { AnimatePresence } from "framer-motion";
 import { GoogleAnalytics } from "nextjs-google-analytics";
 
+const kaushan = Kaushan_Script({ weight: "400", subsets: ["latin", "latin-ext"], display: "swap" });
+
 function MyApp({ Component, pageProps, router }: AppProps) {
   return (
     <ThemeProvider attribute="class">
+      <style jsx global>{`:root { --font-kaushan: ${kaushan.style.fontFamily}; }`}</style>
       <Getday />
       <GoogleAnalytics
         gtagUrl="/js/ga-stat.js"
@@ -21,12 +25,12 @@ function MyApp({ Component, pageProps, router }: AppProps) {
         <div className="h-full col-span-12 p-4 text-base text-center bg-white lg:col-span-3 rounded-2xl dark:bg-dark-500 shadow-custom-light dark:shadow-custom-dark">
           <Sidebar />
         </div>
-        <div className="flex flex-col col-span-12 min-h-0 overflow-hidden bg-white rounded-2xl lg:col-span-9 dark:bg-dark-500 lg:h-[calc(100vh-2rem)]">
+        <main className="flex flex-col col-span-12 min-h-0 overflow-hidden bg-white rounded-2xl lg:col-span-9 dark:bg-dark-500 lg:h-[calc(100vh-2rem)]">
           <Navbar />
           <AnimatePresence mode="wait">
             <Component {...pageProps} key={router.route} />
           </AnimatePresence>
-        </div>
+        </main>
       </div>
     </ThemeProvider>
   );

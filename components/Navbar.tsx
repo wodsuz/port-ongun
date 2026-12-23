@@ -18,22 +18,22 @@ const NavItem: FunctionComponent<{
   ) : null;
 };
 
+const tabOf = (pathname: string) =>
+  ({ "/": "About", "/projects": "Projects", "/resume": "Resume", "/payment": "Payment", "/pay": "Payment" })[pathname] ?? "";
+
 const Navbar = () => {
   const { pathname } = useRouter();
 
-  const [active, setActive] = useState("");
+  const [active, setActive] = useState(() => tabOf(pathname));
 
   useEffect(() => {
-    if (pathname === "/") setActive("About");
-    else if (pathname === "/projects") setActive("Projects");
-    else if (pathname === "/resume") setActive("Resume");
-    else if (pathname === "/payment" || pathname === "/pay") setActive("Payment");
+    setActive(tabOf(pathname));
   }, [pathname]);
   return (
     <div className="flex items-center justify-between gap-2 px-3 py-3 my-2 sm:px-5 sm:my-3">
-      <span className="text-lg font-bold border-b-2 sm:text-xl md:text-2xl border-primary">
+      <h1 className="text-lg font-bold border-b-2 sm:text-xl md:text-2xl border-primary">
         {active}
-      </span>
+      </h1>
 
       <div className="flex text-sm font-normal sm:text-base md:text-xl">
         <NavItem active={active} setActive={setActive} name="About" route="/" />

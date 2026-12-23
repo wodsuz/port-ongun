@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { useTheme } from "next-themes";
 
@@ -14,11 +15,16 @@ import { MdOutlineLocationOn } from "react-icons/md";
 
 import { DisplayDate } from "./getday";
 
-var random_num = Math.floor(Math.random() * 7);
-var img_path = "/images/Propic/ongun" + random_num + ".jpg";
+const photo = (n: number) => `/images/Propic/ongun${n}.webp`;
 
 const Sidebar = () => {
   const { theme, setTheme } = useTheme();
+  // The server and the first paint show the same photo; a random one follows once the page has loaded.
+  const [imgPath, setImgPath] = useState(photo(1));
+  useEffect(() => {
+    const timer = setTimeout(() => setImgPath(photo(Math.floor(Math.random() * 7))), 6000);
+    return () => clearTimeout(timer);
+  }, []);
   const changeTheme = () => {
     setTheme(theme === "light" ? "dark" : "light");
   };
@@ -28,20 +34,19 @@ const Sidebar = () => {
       <div className="w-[86%] max-w-[320px] aspect-square mx-auto p-1.5 rounded-full bg-gradient-to-tr from-[#7928ca] to-[#ff0080] sm:w-[74%] sm:max-w-[340px] md:w-[56%] md:max-w-[360px] lg:w-full lg:max-w-none">
         <div className="relative w-full h-full overflow-hidden rounded-full bg-gray-300 shadow-lg dark:bg-dark-200">
           <Image
-            src={img_path}
+            src={imgPath}
             alt="Ongun Demirağ profile photo"
             fill
             className="object-cover object-center rounded-full"
-            quality={100}
             sizes="(max-width: 1023px) 360px, 300px"
             priority
           />
         </div>
       </div>
 
-      <h3 className="my-3 text-2xl font-medium sm:my-4 sm:text-3xl font-kaushan">
+      <p className="my-3 text-2xl font-medium sm:my-4 sm:text-3xl font-kaushan">
         <span> Ongun Demirağ </span>{" "}
-      </h3>
+      </p>
 
       <div className="flex items-center justify-center px-2 py-1 my-3 text-sm bg-gray-300 rounded-full dark:bg-dark-200">
         <FaFileCode className="w-7 h-7 " />{" "}

@@ -237,7 +237,7 @@ export const projects: IProject[] = [
     name: "Personal website",
     description:
       "Personal portfolio website for Ongun Demirag. Built with Next.js, TypeScript and Tailwind.",
-    image_path: "/images/Projectshots/ongundemirag.png",
+    image_path: "/images/Projectshots/ongundemirag.webp",
     deployed_url: "https://www.ongundemirag.com",
     github_url: "https://github.com/wodsuz/port-ongun",
     category: ["React", "Next", "UI", "Tailwind CSS", "TypeScript"],
@@ -248,7 +248,7 @@ export const projects: IProject[] = [
     name: "Protna",
     description:
       "European software company site for products and platforms that give teams clarity. Smart Company workspace, integrations, and custom web applications for operations and finance.",
-    image_path: "/images/Projectshots/protna.png",
+    image_path: "/images/Projectshots/protna.webp",
     deployed_url: "https://www.protna.com",
     github_url: "https://github.com/wodsuz/protna",
     category: ["React", "Next", "UI", "Tailwind CSS", "TypeScript"],
@@ -259,7 +259,7 @@ export const projects: IProject[] = [
     name: "Apllie",
     description:
       "Job-application automation platform that applies on LinkedIn, Glassdoor, and Indeed from the browser so candidates save time and land more opportunities.",
-    image_path: "/images/Projectshots/apllie.png",
+    image_path: "/images/Projectshots/apllie.webp",
     deployed_url: "https://www.apllie.com",
     github_url: "https://github.com/wodsuz/EasyApplyJobsBot",
     category: ["React", "Next", "Python", "Selenium", "UI", "API"],
@@ -268,7 +268,7 @@ export const projects: IProject[] = [
   {
     id: 22,
     name: "Automated Bots",
-    image_path: "/images/Projectshots/automatedbots.png",
+    image_path: "/images/Projectshots/automatedbots.webp",
     deployed_url: "https://www.automated-bots.com/",
     github_url: "https://github.com/wodsuz/EasyApplyJobsBot",
     category: ["Next", "Node", "Tailwind CSS", "UI", "TypeScript", "Python"],
@@ -281,7 +281,7 @@ export const projects: IProject[] = [
     name: "ePassport NFT",
     description:
       "NFT experience to mint a virtual ePassport, collect travel stamps, and unlock rewards while exploring a space-themed collection.",
-    image_path: "/images/Projectshots/epassportnft.png",
+    image_path: "/images/Projectshots/epassportnft.webp",
     deployed_url: "https://e-passport-nft.vercel.app/",
     github_url: "https://github.com/wodsuz/ePassportNFT",
     category: ["React", "Next", "TypeScript", "UI", "API"],
@@ -292,7 +292,7 @@ export const projects: IProject[] = [
     name: "Cogrova",
     description:
       "Smart company dashboard with one URL per company, secure team sign-in, shared documents, and leadership views for operations and finance teams.",
-    image_path: "/images/Projectshots/cogrova.png",
+    image_path: "/images/Projectshots/cogrova.webp",
     deployed_url: "https://www.cogrova.com",
     github_url: "https://github.com/wodsuz/cogrova",
     category: ["React", "Next", "UI", "Tailwind CSS", "TypeScript", "API"],
@@ -303,7 +303,7 @@ export const projects: IProject[] = [
     name: "MentorConnect",
     description:
       "MentorConnect connects travelers with local mentors worldwide for housing, visa, city setup, banking, and career help.",
-    image_path: "/images/Projectshots/mentorplatform.png",
+    image_path: "/images/Projectshots/mentorplatform.webp",
     deployed_url: "https://mentor-platform-ten.vercel.app/",
     github_url: "https://github.com/wodsuz/mentor-platform",
     category: ["React", "Next", "UI", "TypeScript", "API"],
@@ -314,7 +314,7 @@ export const projects: IProject[] = [
     name: "SebPro",
     description:
       "Browser-based CAD workspace for electrical engineers: schematics, panel layouts, collaborative drafting, and fast GPU-accelerated canvas tools.",
-    image_path: "/images/Projectshots/sebpro.png",
+    image_path: "/images/Projectshots/sebpro.webp",
     deployed_url: "https://sebpro.vercel.app/",
     github_url: "https://github.com/wodsuz/sebpro",
     category: ["React", "Next", "TypeScript", "UI", "API"],
@@ -325,7 +325,7 @@ export const projects: IProject[] = [
     name: "Boxorn",
     description:
       "Collectible and toy-car marketplace for die-cast models with trusted sellers and secure Iyzico checkout.",
-    image_path: "/images/Projectshots/boxorn.png",
+    image_path: "/images/Projectshots/boxorn.webp",
     deployed_url: "https://www.boxorn.com",
     github_url: "https://github.com/wodsuz/boxorn",
     category: ["React", "Next", "UI", "API", "TypeScript"],
@@ -334,7 +334,7 @@ export const projects: IProject[] = [
   {
     id: 9,
     name: "Kuzeyind",
-    image_path: "/images/Projectshots/kuzeyindsite.png",
+    image_path: "/images/Projectshots/kuzeyindsite.webp",
     deployed_url: "https://www.kuzeyind.com/",
     github_url: "https://github.com/wodsuz/kuzeyind",
     category: ["Next", "Node", "Tailwind CSS", "UI", "TypeScript"],
@@ -347,7 +347,7 @@ export const projects: IProject[] = [
     name: "Bizmtch",
     description:
       "Bizmtch lists companies from Maps in the browser, enriches contacts, and helps sales teams build pipeline without manual copy-paste.",
-    image_path: "/images/Projectshots/bizmtch.png",
+    image_path: "/images/Projectshots/bizmtch.webp",
     deployed_url: "https://bizmtch-nine.vercel.app/en",
     github_url: "https://github.com/wodsuz/bizmtch",
     category: ["React", "Next", "UI", "API", "TypeScript"],
@@ -358,7 +358,7 @@ export const projects: IProject[] = [
     name: "CGM Digital",
     description:
       "Growth partner site for early-stage fintech, SaaS, and eCommerce teams focused on digital sales, lead systems, and retention.",
-    image_path: "/images/Projectshots/cgmdigital.png",
+    image_path: "/images/Projectshots/cgmdigital.webp",
     deployed_url: "https://cgm-digital.vercel.app/",
     github_url: "https://github.com/wodsuz/cgm-digital",
     category: ["React", "Next", "UI", "Tailwind CSS"],
@@ -369,7 +369,7 @@ export const projects: IProject[] = [
     name: "WS Tools Stats",
     description:
       "Monthly and yearly ticket analysis dashboard for WS Tools operations and reporting.",
-    image_path: "/images/Projectshots/wscsstats.png",
+    image_path: "/images/Projectshots/wscsstats.webp",
     deployed_url: "https://wscs-stats.vercel.app/",
     github_url: "https://github.com/wodsuz/wscs-stats",
     category: ["React", "Next", "UI", "API", "TypeScript"],
@@ -380,7 +380,7 @@ export const projects: IProject[] = [
     name: "Barkher",
     description:
       "Product site for bathroom ceramics, porcelain, marble, and wood ground covers with a clean catalog-focused experience.",
-    image_path: "/images/Projectshots/barkher.png",
+    image_path: "/images/Projectshots/barkher.webp",
     deployed_url: "https://barkher.vercel.app/",
     github_url: "https://github.com/wodsuz/barkher",
     category: ["React", "Next", "UI", "Tailwind CSS"],
@@ -389,7 +389,7 @@ export const projects: IProject[] = [
   {
     id: 14,
     name: "Engineering company website",
-    image_path: "/images/Projectshots/arimedNew.png",
+    image_path: "/images/Projectshots/arimedNew.webp",
     deployed_url: "https://arimed.vercel.app/",
     github_url: "",
     category: ["Next", "Node", "Tailwind CSS", "UI", "TypeScript"],
@@ -399,7 +399,7 @@ export const projects: IProject[] = [
   {
     id: 15,
     name: "Fungi todolist",
-    image_path: "/images/Projectshots/todolist.png",
+    image_path: "/images/Projectshots/todolist.webp",
     deployed_url: "https://wodsuz.github.io/Fungi-todolist/",
     github_url: "https://github.com/wodsuz/Fungi-todolist",
     category: ["React", "Vanilla(ES6)", "Bootstrap"],
@@ -416,7 +416,7 @@ export const projects: IProject[] = [
   {
     id: 16,
     name: "React Rating",
-    image_path: "/images/Projectshots/starrating.png",
+    image_path: "/images/Projectshots/starrating.webp",
     deployed_url: "https://wodsuz.github.io/React-Rating-Design/",
     github_url: "https://github.com/wodsuz/React-Rating-Design",
     category: ["React", "SASS", "UI", "Bootstrap"],
@@ -427,7 +427,7 @@ export const projects: IProject[] = [
   {
     id: 17,
     name: "Ecommerce website (ongoing)",
-    image_path: "/images/Projectshots/ecommerce.png",
+    image_path: "/images/Projectshots/ecommerce.webp",
     deployed_url: "",
     github_url: "https://github.com/wodsuz/Dot-ecommerce-byOngun",
     category: ["React", "API", "SASS", "UI"],
@@ -437,7 +437,7 @@ export const projects: IProject[] = [
   {
     id: 18,
     name: "DancingLens Photography Portfolio (ongoing)",
-    image_path: "/images/Projectshots/dancinglensportf.png",
+    image_path: "/images/Projectshots/dancinglensportf.webp",
     deployed_url: "https://wodsuz.github.io/DancingwiththeLens/#page-1",
     github_url: "https://github.com/wodsuz/DancingwiththeLens",
     category: ["React", "SASS", "Bootstrap"],
@@ -448,7 +448,7 @@ export const projects: IProject[] = [
   {
     id: 19,
     name: "Rock - Paper - Scissors game",
-    image_path: "/images/Projectshots/rpsgame.png",
+    image_path: "/images/Projectshots/rpsgame.webp",
     deployed_url: "https://wodsuz.github.io/RockPaperScissors/",
     github_url: "https://github.com/wodsuz/RockPaperScissors",
     category: ["React"],
@@ -459,7 +459,7 @@ export const projects: IProject[] = [
   {
     id: 20,
     name: "Movie-App",
-    image_path: "/images/Projectshots/moviepnew.png",
+    image_path: "/images/Projectshots/moviepnew.webp",
     deployed_url: "https://wodsuz.github.io/movie-app/",
     github_url: "https://github.com/wodsuz/movie-app",
     category: ["React", "SASS", "UI", "API"],
@@ -470,7 +470,7 @@ export const projects: IProject[] = [
   {
     id: 21,
     name: "Tic Tac Toe Game",
-    image_path: "/images/Projectshots/tictactoegame.png",
+    image_path: "/images/Projectshots/tictactoegame.webp",
     deployed_url: "https://tic-tac-toe-gamma-one.vercel.app/",
     github_url: "https://github.com/wodsuz/Tic-Tac-Toe-game-",
     category: ["Next", "SASS", "TypeScript"],
@@ -480,7 +480,7 @@ export const projects: IProject[] = [
   {
     id: 23,
     name: "Consultancy company website (ongoing)",
-    image_path: "/images/Projectshots/sarpconsult.png",
+    image_path: "/images/Projectshots/sarpconsult.webp",
     deployed_url: "https://www.sarpajans.com.tr/",
     github_url: "",
     category: ["Next", "Node", "Tailwind CSS", "UI", "TypeScript"],
@@ -491,7 +491,7 @@ export const projects: IProject[] = [
   {
     id: 27,
     name: "Kzy Rubber",
-    image_path: "/images/Projectshots/kzyrubber.png",
+    image_path: "/images/Projectshots/kzyrubber.webp",
     deployed_url: "https://kzy-rubber.vercel.app/",
     github_url: "https://github.com/wodsuz/kzy-rubber",
     category: ["React", "Next", "UI", "Tailwind CSS"],
@@ -502,7 +502,7 @@ export const projects: IProject[] = [
   {
     id: 24,
     name: "Python selenium Pionex crypto bot",
-    image_path: "/images/Projectshots/cryp1.png",
+    image_path: "/images/Projectshots/cryp1.webp",
     deployed_url: "",
     github_url: "https://github.com/wodsuz/Crypto_bot",
     category: ["Python", "UI", "KivyMD", "Selenium", "Google Solutions"],
@@ -513,7 +513,7 @@ export const projects: IProject[] = [
   {
     id: 25,
     name: "Python selenium Linkedin easy apply bot",
-    image_path: "/images/Projectshots/linkedinbot.png",
+    image_path: "/images/Projectshots/linkedinbot.webp",
     deployed_url: "https://www.apllie.com/en",
     github_url: "https://github.com/wodsuz/EasyApplyJobsBot",
     category: ["Python", "UI", "KivyMD", "Selenium", "Google Solutions"],
@@ -524,7 +524,7 @@ export const projects: IProject[] = [
   {
     id: 26,
     name: "Python selenium Instagram bot",
-    image_path: "/images/Projectshots/EmbeddedImage.png",
+    image_path: "/images/Projectshots/EmbeddedImage.webp",
     deployed_url: "https://www.automatedbots.tk/insta",
     github_url: "",
     category: ["Python", "UI", "KivyMD", "Selenium", "Google Solutions"],

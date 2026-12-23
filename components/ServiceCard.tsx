@@ -12,10 +12,10 @@ const ServiceCard: FunctionComponent<{ service: IService }> = ({
   return (
     <div className="flex items-center p-2 space-x-4 flex-row ">
       <div className="basis-1/8">
-        <Icon className="w-12 h-12 text-primary " />
+        <Icon className="w-12 h-12 text-primary dark:text-[#b98cf0]" aria-hidden="true" />
       </div>
       <div>
-        <h5 className="font-bold">{title}</h5>
+        <h3 className="font-bold">{title}</h3>
         <div className="basis-1/2">
           <p dangerouslySetInnerHTML={createMarkup()} />
         </div>

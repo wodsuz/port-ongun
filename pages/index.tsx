@@ -20,18 +20,18 @@ const index: NextPage = () => {
       animate="animate"
       exit="exit"
     >
-      <h5 className="my-3 text-base font-medium leading-relaxed text-left sm:text-lg sm:text-justify">
+      <p className="my-3 text-base font-medium leading-relaxed text-left sm:text-lg sm:text-justify">
         Software & web developer with an engineering foundation — BSc in
         Electrical and Electronics Engineering and MSc in Mechatronics,
         Robotics and Automation Engineering from Poznan University of
         Technology, plus an Erasmus semester at Lodz University of Technology.
         Based in Poland, I build production web products, automation tools, and
         client platforms with{" "}
-        <span className="font-semibold text-primary">Next.js</span>,{" "}
-        <span className="font-semibold text-primary">React</span>,{" "}
-        <span className="font-semibold text-primary">TypeScript</span>, and{" "}
-        <span className="font-semibold text-primary">Python</span>.
-      </h5>
+        <span className="font-semibold text-primary dark:text-[#b98cf0]">Next.js</span>,{" "}
+        <span className="font-semibold text-primary dark:text-[#b98cf0]">React</span>,{" "}
+        <span className="font-semibold text-primary dark:text-[#b98cf0]">TypeScript</span>, and{" "}
+        <span className="font-semibold text-primary dark:text-[#b98cf0]">Python</span>.
+      </p>
 
       <p className="mb-3 text-sm leading-relaxed text-left text-gray-700 sm:text-base sm:text-justify dark:text-gray-300">
         Currently Senior Customer Support Engineer at Web Scribble (USA,
@@ -75,9 +75,9 @@ const index: NextPage = () => {
       </motion.div>
 
       <div className="flex-grow mt-2">
-        <h4 className="my-1 text-xl font-semibold tracking-wide">
+        <h2 className="my-1 text-xl font-semibold tracking-wide">
           What I bring
-        </h4>
+        </h2>
         <motion.div
           className="grid gap-6 my-3 md:grid-cols-2"
           variants={stagger}
