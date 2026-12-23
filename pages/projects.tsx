@@ -39,7 +39,7 @@ const Projects = () => {
       <motion.div
         className="relative grid grid-cols-12 gap-4 my-3"
         variants={stagger}
-        initial="initial"
+        initial={false}
         animate="animate"
       >
         {projects.map((project) => (

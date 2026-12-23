@@ -7,7 +7,7 @@ export const NavItem: FunctionComponent<{
   active: string;
 }> = ({ value, handlerFilterCategory, active }) => {
   let className = "capitalize cursor-pointer hover:text-secondary";
-  if (active === value) className += " text-[#d6006b] dark:text-secondary";
+  if (active === value) className += " text-[#d6006b] dark:text-[#ff5aa9]";
   return (
     <li>
       <button type="button" className={className} aria-pressed={active === value} onClick={() => handlerFilterCategory(value)}>

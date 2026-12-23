@@ -30,7 +30,7 @@ const Bar: FunctionComponent<{
         initial="initial"
         animate="animate"
       >
-        <Icon className="mr-3" />
+        <Icon className="mr-3" aria-hidden="true" />
         {name}
       </motion.div>
     </div>
