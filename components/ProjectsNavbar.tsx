@@ -7,10 +7,12 @@ export const NavItem: FunctionComponent<{
   active: string;
 }> = ({ value, handlerFilterCategory, active }) => {
   let className = "capitalize cursor-pointer hover:text-secondary";
-  if (active === value) className += " text-secondary";
+  if (active === value) className += " text-[#d6006b] dark:text-secondary";
   return (
-    <li className={className} onClick={() => handlerFilterCategory(value)}>
+    <li>
+      <button type="button" className={className} aria-pressed={active === value} onClick={() => handlerFilterCategory(value)}>
       {value}
+    </button>
     </li>
   );
 };
@@ -20,8 +22,7 @@ const ProjectsNavbar: FunctionComponent<{
   active: string;
 }> = (props) => {
   return (
-    <div className="flex px-3 py-2 space-x-3 overflow-x-auto list-none">
-      {" "}
+    <ul className="flex px-3 py-2 space-x-3 overflow-x-auto list-none whitespace-nowrap">
       <NavItem value="all" {...props} />
       <NavItem value="React" {...props} />
       <NavItem value="Next" {...props} />
@@ -37,7 +38,7 @@ const ProjectsNavbar: FunctionComponent<{
       <NavItem value="UI" {...props} />
       <NavItem value="SASS" {...props} />
       <NavItem value="Tailwind CSS" {...props} />
-    </div>
+    </ul>
   );
 };
 
