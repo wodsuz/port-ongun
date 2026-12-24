@@ -12,6 +12,12 @@ class MyDocument extends Document {
             content="width=device-width, initial-scale=1, viewport-fit=cover"
           />
           <Favicon />
+          {/* Visit counter, sets no cookies. */}
+          <script
+            defer
+            src="https://ai-project-manager.ongun-demirag.workers.dev/t.js"
+            data-project="81c2e3f5-5a9d-48a8-9a5e-6104ed530ecf"
+          />
         </Head>
         <body className="bg-gradient-to-r from-indigo-purple to-indigo-red dark:from-dark-500 dark:to-dark-700 dark:text-white">
           <Main />
