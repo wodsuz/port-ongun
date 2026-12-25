@@ -64,6 +64,15 @@
 
 Update npm: `npm update`
 
+# Google Ads conversion tracking
+
+Off until both settings exist when the site is built (they are public values, read at build time):
+
+- `NEXT_PUBLIC_GOOGLE_ADS_ID`: the Google Ads tag ID, starts with `AW-`
+- `NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL`: the label of the contact conversion
+
+Visitors are asked first. After they allow it, a click on "Email me now!" is sent as a conversion.
+
 # Thanks to youtube videos and tutorials
 
 - Especially Backbench Coder's Developer Portfolio video - https://www.youtube.com/watch?v=atebfXxl9B4

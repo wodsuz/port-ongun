@@ -13,7 +13,9 @@ import { SiVercel } from "react-icons/si";
 import { GiDiploma } from "react-icons/gi";
 import { MdOutlineLocationOn } from "react-icons/md";
 
+import AdConsent from "./AdConsent";
 import { DisplayDate } from "./getday";
+import { trackContactConversion } from "../lib/adConversion";
 
 const photo = (n: number) => `/images/Propic/ongun${n}.webp`;
 
@@ -148,7 +150,10 @@ const Sidebar = () => {
         aria-label="Email me now!"
         type="button"
         className="w-10/12 px-5 py-2 text-sm text-white rounded-full px-15 bg-gradient-to-r from-indigo-purple to-indigo-red hover:scale-105"
-        onClick={() => window.open("mailto:ongun@ongundemirag.com")}
+        onClick={() => {
+          trackContactConversion();
+          window.open("mailto:ongun@ongundemirag.com");
+        }}
       >
         Email me now!
       </button>
@@ -161,6 +166,7 @@ const Sidebar = () => {
         Toggle theme!
       </button>
       <DisplayDate />
+      <AdConsent />
     </div>
   );
 };
