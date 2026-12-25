@@ -9,6 +9,32 @@ body {
   color: #354358;
 }
 
+/* Clear outline on the active control for people who use a keyboard */
+:focus-visible {
+  outline: 3px solid #7928ca;
+  outline-offset: 2px;
+}
+
+.dark :focus-visible {
+  outline-color: #ff5aa9;
+}
+
+#content:focus {
+  outline: none;
+}
+
+/* Calm motion for people who set reduced motion on their device */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 ::-webkit-scrollbar-thumb {
   background-image: linear-gradient(to right bottom, #7928ca, #ff0080);
   color: #ff0080;

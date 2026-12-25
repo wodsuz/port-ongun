@@ -1,27 +1,10 @@
 import React, { useEffect, useState } from "react";
 import Head from "next/head";
 import { useRouter } from "next/router";
+import { pageDataOf } from "../lib/pageData";
+import { DESCRIPTION, PAGES, SITE_URL } from "../lib/site";
 
-const SITE_URL = "https://www.ongundemirag.com";
 const OG_IMAGE = `${SITE_URL}/images/Propic/ongun0.jpg`;
-
-const DESCRIPTION =
-  "Ongun Demirağ — Software & web developer in Poland. 7+ years building with Next.js, React, TypeScript, and Python. Full-stack products, automation tools, Web3 apps, and remote engineering support.";
-
-/** Each page has its own title, description and address, so search engines list all of them. */
-const PAGES: Record<string, { title: string; description: string }> = {
-  "/": { title: "Ongun Demirağ – Software & Web Developer", description: DESCRIPTION },
-  "/projects": {
-    title: "Projects by Ongun Demirağ – Web Apps & Automation",
-    description:
-      "Web apps, marketplaces, SaaS products and automation tools built by Ongun Demirağ with Next.js, React, TypeScript and Python.",
-  },
-  "/resume": {
-    title: "Ongun Demirağ – Resume, Experience & Skills",
-    description:
-      "Resume of Ongun Demirağ: education in electrical engineering and mechatronics, software and web development experience, languages, frameworks and tools.",
-  },
-};
 
 export const Getday = () => {
   const { pathname } = useRouter();
@@ -85,6 +68,7 @@ export const Getday = () => {
           SITE_URL,
         ],
       },
+      ...pageDataOf(pathname),
     ],
   };
 

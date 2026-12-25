@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { category } from "../type";
 
 import { fadeInUp, routerAnimation, stagger } from "../animations";
+import PageEnd from "../components/PageEnd";
 import ProjectCard from "../components/ProjectCard";
 import ProjectsNavbar from "../components/ProjectsNavbar";
 import { projects as projectsData } from "../data";
@@ -56,6 +57,7 @@ const Projects = () => {
           </motion.div>
         ))}
       </motion.div>
+      <PageEnd />
     </motion.div>
   );
 };

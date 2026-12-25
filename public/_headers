@@ -1,0 +1,17 @@
+# Headers for the files Cloudflare serves without the site's server. Pages get theirs from next.config.js.
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+
+# These file names change with every new version, so they never go out of date.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Kept for a day, then checked again.
+/images/*
+  Cache-Control: public, max-age=86400, must-revalidate
+/favicon/*
+  Cache-Control: public, max-age=86400, must-revalidate
+/js/*
+  Cache-Control: public, max-age=86400, must-revalidate

@@ -1,10 +1,11 @@
 import { FunctionComponent } from "react";
 import { ISkill } from "../type";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 const Bar: FunctionComponent<{
   data: ISkill;
 }> = ({ data: { Icon, level, name } }) => {
+  const reducedMotion = useReducedMotion();
   const bar_width = `${level}`;
   const variants = {
     initial: {
@@ -16,7 +17,7 @@ const Bar: FunctionComponent<{
       height: 30,
       transition: {
         delay: 0,
-        duration: 2,
+        duration: reducedMotion ? 0 : 2,
       },
     },
   };

@@ -1,4 +1,4 @@
-import { FunctionComponent } from "react";
+import { FunctionComponent, useRef } from "react";
 import { AiFillGithub, AiFillProject } from "react-icons/ai";
 import { MdClose } from "react-icons/md";
 import { IProject } from "../type";
@@ -24,9 +24,11 @@ const ProjectCard: FunctionComponent<{
   showDetail,
   setShowDetail,
 }) => {
+  const openButton = useRef<HTMLButtonElement>(null);
   return (
     <div>
       <button
+        ref={openButton}
         type="button"
         className="relative block w-full overflow-hidden rounded-md cursor-pointer aspect-[16/10] bg-gray-300 dark:bg-dark-100"
         onClick={() => setShowDetail(id)}
@@ -115,8 +117,12 @@ const ProjectCard: FunctionComponent<{
           <button
             aria-label="Close Modal"
             type="button"
-            onClick={() => setShowDetail(null)}
-            className="absolute p-1 bg-gray-200 rounded-full top-3 right-3 focus:outline-none dark:bg-dark-200"
+            onClick={() => {
+              setShowDetail(null);
+              // This button disappears, so a keyboard user continues from the project's picture.
+              openButton.current?.focus();
+            }}
+            className="absolute p-1 bg-gray-200 rounded-full top-3 right-3 dark:bg-dark-200"
           >
             <MdClose size={30} />
           </button>

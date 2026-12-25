@@ -1,6 +1,7 @@
 import { useState, useEffect, FunctionComponent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
+import { ARTICLES, PAGES } from "../lib/site";
 
 const NavItem: FunctionComponent<{
   active: string;
@@ -18,8 +19,10 @@ const NavItem: FunctionComponent<{
   ) : null;
 };
 
+const isArticle = (pathname: string) => ARTICLES.includes(pathname);
+
 const tabOf = (pathname: string) =>
-  ({ "/": "About", "/projects": "Projects", "/resume": "Resume", "/payment": "Payment", "/pay": "Payment" })[pathname] ?? "";
+  PAGES[isArticle(pathname) ? "/resources" : pathname]?.name ?? { "/payment": "Payment", "/pay": "Payment" }[pathname] ?? "";
 
 const Navbar = () => {
   const { pathname } = useRouter();
@@ -29,11 +32,13 @@ const Navbar = () => {
   useEffect(() => {
     setActive(tabOf(pathname));
   }, [pathname]);
+  // Articles and error pages show their own title as the main heading.
+  const Heading = !active || isArticle(pathname) ? "p" : "h1";
   return (
     <div className="flex items-center justify-between gap-2 px-3 py-3 my-2 sm:px-5 sm:my-3">
-      <h1 className="text-lg font-bold border-b-2 sm:text-xl md:text-2xl border-primary">
+      <Heading className="text-lg font-bold border-b-2 sm:text-xl md:text-2xl border-primary">
         {active}
-      </h1>
+      </Heading>
 
       <div className="flex text-sm font-normal sm:text-base md:text-xl">
         <NavItem active={active} setActive={setActive} name="About" route="/" />

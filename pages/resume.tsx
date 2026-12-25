@@ -1,4 +1,5 @@
 import Bar from "../components/Bar";
+import PageEnd from "../components/PageEnd";
 import { languages, tools } from "../data";
 import { motion } from "framer-motion";
 import { fadeInUp, routerAnimation } from "../animations";
@@ -31,7 +32,7 @@ const resume = () => (
       </motion.div>
       <motion.div variants={fadeInUp} initial="initial" animate="animate">
         <h2 className="my-1 text-2xl font-bold">Experience</h2>
-        <div className="h-48 overflow-auto ">
+        <div className="h-48 overflow-auto " tabIndex={0} role="region" aria-label="Experience">
           <h3 className="my-1 text-lg font-bold">
             Web Scribble - Senior Customer Support Engineer - USA(Remote)
           </h3>
@@ -104,6 +105,7 @@ const resume = () => (
         </div>
       </div>
     </div>
+    <PageEnd />
   </div>
 );
 

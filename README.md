@@ -71,7 +71,27 @@ Off until both settings exist when the site is built (they are public values, re
 - `NEXT_PUBLIC_GOOGLE_ADS_ID`: the Google Ads tag ID, starts with `AW-`
 - `NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL`: the label of the contact conversion
 
-Visitors are asked first. After they allow it, a click on "Email me now!" is sent as a conversion.
+Visitors are asked first. After they allow it, a click on "Email me now!" or on the address on the contact page is sent as a conversion.
+
+# Google Search Console
+
+- `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`: the `content` value of the HTML tag that Search Console shows (read at build time)
+
+After the site is verified, send `https://www.ongundemirag.com/sitemap.xml` under Sitemaps.
+
+# Newsletter
+
+The sign-up form in the footer stays hidden until all three settings exist on the server (keep the key secret):
+
+- `BREVO_API_KEY`: the API key of the Brevo account
+- `BREVO_LIST_ID`: the number of the contact list
+- `BREVO_CONFIRM_TEMPLATE_ID`: the number of the double opt-in confirmation template
+
+Brevo asks each person to confirm by email first. Keep the unsubscribe link in every campaign.
+
+# Tests
+
+`npm test`
 
 # Thanks to youtube videos and tutorials
 

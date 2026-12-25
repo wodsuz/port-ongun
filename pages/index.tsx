@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { NextPage } from "next";
 import { fadeInUp, stagger, routerAnimation } from "../animations";
+import PageEnd from "../components/PageEnd";
 import ServiceCard from "../components/ServiceCard";
 import { services } from "../data";
 
@@ -95,6 +96,7 @@ const index: NextPage = () => {
           ))}
         </motion.div>
       </div>
+      <PageEnd />
     </motion.div>
   );
 };

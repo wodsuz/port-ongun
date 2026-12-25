@@ -12,6 +12,13 @@ class MyDocument extends Document {
             content="width=device-width, initial-scale=1, viewport-fit=cover"
           />
           <Favicon />
+          {/* Google Search Console, once its code is set. */}
+          {process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION && (
+            <meta
+              name="google-site-verification"
+              content={process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION}
+            />
+          )}
           {/* Visit counter, sets no cookies. */}
           <script
             defer
