@@ -1,7 +1,8 @@
 import { QUESTIONS, QUESTIONS_TR } from "./faq";
+import { GLOSSARY } from "./glossary";
 import { breadcrumbsOf, PAGES, SERVICES, SITE_URL } from "./site";
 
-/** Search engine data for what this page really shows: its breadcrumbs, its service or its questions. */
+/** Search engine data for what this page really shows: its breadcrumbs, its service, its word or its questions. */
 export const pageDataOf = (pathname: string) => {
   const data: Record<string, unknown>[] = [];
 
@@ -25,6 +26,16 @@ export const pageDataOf = (pathname: string) => {
       description: PAGES[pathname].description,
       url: `${SITE_URL}${pathname}`,
       provider: { "@id": `${SITE_URL}/#person` },
+    });
+  }
+
+  if (GLOSSARY[pathname]) {
+    data.push({
+      "@type": "DefinedTerm",
+      name: GLOSSARY[pathname].name,
+      description: GLOSSARY[pathname].definition,
+      url: `${SITE_URL}${pathname}`,
+      inDefinedTermSet: `${SITE_URL}/glossary`,
     });
   }
 

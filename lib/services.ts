@@ -28,7 +28,7 @@ export const SERVICE_PAGES: Record<string, IServicePage> = {
       },
     ],
     projects: [2, 9, 27, 13, 14, 23, 11],
-    guide: "/resources/update-or-rebuild-a-website",
+    guide: "/resources/company-website-guide",
   },
   "/services/web-apps-and-dashboards": {
     intro:

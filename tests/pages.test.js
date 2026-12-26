@@ -8,6 +8,8 @@ const { renderToStaticMarkup } = require("react-dom/server");
 const { RouterContext } = require("next/dist/shared/lib/router-context.shared-runtime");
 
 const { projects } = require("../data.ts");
+const { ANSWERS } = require("../lib/answers.ts");
+const { GLOSSARY } = require("../lib/glossary.ts");
 const { SERVICE_PAGES } = require("../lib/services.ts");
 const { ARTICLES, CONTACT_EMAIL, PAGES, SERVICES, shareImageOf, SITE_URL, SOCIAL_PROFILES } = require("../lib/site.ts");
 const { pageDataOf } = require("../lib/pageData.ts");
@@ -51,7 +53,8 @@ test("every page in the sitemap has the date of its last change", () => {
 
 test("llms.txt describes the site and links only pages that exist", () => {
   const text = fs.readFileSync(path.join(root, "public/llms.txt"), "utf8");
-  assert.match(text, /^# .+\n\n> .+/);
+  // Git may use Windows line endings on this computer.
+  assert.match(text, /^# .+\r?\n\r?\n> .+/);
   const links = [...text.matchAll(/\]\((.*?)\)/g)].map((match) => match[1].replace(SITE_URL, ""));
   assert.deepEqual(links.sort(), paths.filter((pathname) => pathname !== "/resources").sort());
 });
@@ -66,6 +69,45 @@ test("the feed lists every guide, newest first", () => {
   assert.deepEqual(items.map((item) => item.path).sort(), [...ARTICLES].sort());
   for (const item of items) assert.equal(item.title, PAGES[item.path].name);
   assert.deepEqual(items.map(({ date }) => date), items.map(({ date }) => date).sort((a, b) => b - a));
+});
+
+test("every download on the press page exists", () => {
+  const html = render(require(fileOf("/press")).default, "/press");
+  const files = [...html.matchAll(/<a href="(\/[^"]+)" download/g)].map((match) => match[1]);
+  assert.equal(files.length, 6);
+  for (const file of files) assert.ok(fs.existsSync(path.join(root, "public", file)), file);
+  assert.ok(html.includes(`mailto:${CONTACT_EMAIL}`));
+});
+
+test("the complete guide is linked from every page, and its chapter links work", () => {
+  const guide = "/resources/company-website-guide";
+  for (const pathname of ["/", "/tr"]) assert.ok(render(Footer, pathname).includes(`href="${guide}"`), pathname);
+
+  const html = render(require(fileOf(guide)).default, guide);
+  const chapters = [...html.matchAll(/href="#([^"]+)"/g)].map((match) => match[1]);
+  assert.ok(chapters.length >= 10);
+  for (const id of chapters) assert.ok(html.includes(`<h2 id="${id}"`), id);
+});
+
+test("the project brief can be downloaded and is a complete document", () => {
+  const page = "/resources/project-brief-template";
+  const [, file] = render(require(fileOf(page)).default, page).match(/<a href="([^"]+)" download/);
+  const text = fs.readFileSync(path.join(root, "public", file), "latin1");
+  assert.ok(text.startsWith("{\\rtf1"));
+  // Every group that is opened has to be closed, or Word refuses the file. Other letters than ASCII break in it.
+  assert.equal(text.split("{").length, text.split("}").length);
+  assert.ok(/^[\x00-\x7f]*$/.test(text));
+});
+
+test("the glossary lists every word, and each word has its own page", () => {
+  const html = render(require(fileOf("/glossary")).default, "/glossary");
+  for (const [pathname, { name, example, seeAlso, more }] of Object.entries(GLOSSARY)) {
+    assert.ok(html.includes(`href="${pathname}"`), pathname);
+    assert.ok(PAGES[more] && seeAlso.every((other) => GLOSSARY[other] && other !== pathname), pathname);
+    const page = render(require(fileOf(pathname)).default, pathname);
+    assert.ok(page.includes(`>${name}</h1>`) && page.includes(example.split("'")[0]), pathname);
+    assert.deepEqual(pageDataOf(pathname).map((item) => item["@type"]), ["BreadcrumbList", "DefinedTerm"]);
+  }
 });
 
 test("security.txt has the contact address and has not expired", () => {
@@ -87,6 +129,17 @@ test("every public page has at least 120 words of its own in the HTML", () => {
     const html = render(require(fileOf(pathname)).default, pathname);
     const words = html.replace(/<[^>]+>/g, " ").split(/\s+/).filter((word) => /\p{L}/u.test(word));
     assert.ok(words.length >= 120, `${pathname}: ${words.length} words`);
+  }
+});
+
+test("guides, services and main pages start with a short answer that can be quoted", () => {
+  for (const pathname of [...ARTICLES, ...SERVICES]) assert.ok(ANSWERS[pathname], pathname);
+  for (const [pathname, answer] of Object.entries(ANSWERS)) {
+    const words = answer.split(/\s+/).length;
+    assert.ok(words >= 15 && words <= 60, `${pathname}: ${words} words`);
+    const html = render(require(fileOf(pathname)).default, pathname);
+    const place = html.indexOf(answer.replace(/&/g, "&amp;").replace(/'/g, "&#x27;"));
+    assert.ok(place >= 0 && !/<h2|<\/p>/.test(html.slice(0, place)), pathname);
   }
 });
 

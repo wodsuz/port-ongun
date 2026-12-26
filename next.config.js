@@ -70,10 +70,10 @@ const nextConfig = {
       { source: "/:path*", headers: securityHeaders },
       { source: "/", headers: cached },
       {
-        source: "/:page(projects|resume|contact|faq|services|resources|privacy|terms|tr)",
+        source: "/:page(projects|resume|contact|faq|services|resources|glossary|press|privacy|terms|tr)",
         headers: cached,
       },
-      { source: "/:section(services|resources|tr)/:page", headers: cached },
+      { source: "/:section(services|resources|glossary|tr)/:page", headers: cached },
       // Answers from the server, such as payment details, are never stored.
       { source: "/api/:path*", headers: [{ key: "Cache-Control", value: "no-store" }] },
     ];

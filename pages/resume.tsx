@@ -1,10 +1,12 @@
 import Bar from "../components/Bar";
 import PageEnd from "../components/PageEnd";
+import ShortAnswer from "../components/ShortAnswer";
 import { languages, tools } from "../data";
 import { motion } from "framer-motion";
 import { fadeInUp, routerAnimation } from "../animations";
 const resume = () => (
   <div className="px-4 py-2 overflow-y-auto sm:px-6 min-h-0 h-[65vh] lg:h-[calc(100vh-9rem)]">
+    <ShortAnswer path="/resume" />
     {/*  education & experience  */}
 
     <div className="grid gap-2 md:grid-cols-2">

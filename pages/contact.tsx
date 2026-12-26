@@ -1,9 +1,11 @@
+import ShortAnswer from "../components/ShortAnswer";
 import TextPage from "../components/TextPage";
 import { trackContactConversion } from "../lib/adConversion";
 import { CONTACT_EMAIL, SOCIAL_PROFILES } from "../lib/site";
 
 const Contact = () => (
   <TextPage>
+    <ShortAnswer path="/contact" />
     <p>
       Do you have a project in mind, a question about earlier work, or a problem with a website?
       Email is the best way to reach me.

@@ -1,5 +1,6 @@
 import { FunctionComponent } from "react";
 import Link from "next/link";
+import ShortAnswer from "./ShortAnswer";
 import TextPage from "./TextPage";
 import { projects } from "../data";
 import { SERVICE_PAGES } from "../lib/services";
@@ -13,6 +14,7 @@ const ServicePage: FunctionComponent<{ path: string }> = ({ path }) => {
   return (
     <TextPage>
       <h1 className="text-2xl font-bold">{PAGES[path].name}</h1>
+      <ShortAnswer path={path} />
       <p>{intro}</p>
 
       {sections.map(({ title, text, list }) => (

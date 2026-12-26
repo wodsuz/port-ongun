@@ -1,11 +1,13 @@
 import Link from "next/link";
 import AutomationCalculator from "../../components/AutomationCalculator";
+import ShortAnswer from "../../components/ShortAnswer";
 import TextPage from "../../components/TextPage";
 import { PAGES } from "../../lib/site";
 
 const AutomationTimeCalculator = () => (
   <TextPage>
     <h1 className="text-2xl font-bold">{PAGES["/resources/automation-time-calculator"].name}</h1>
+    <ShortAnswer path="/resources/automation-time-calculator" />
     <p>
       How many hours does a repeated task really cost you, and when would an automation pay for itself?
       Change the example numbers to your own. The calculator is free, needs no account, and keeps what

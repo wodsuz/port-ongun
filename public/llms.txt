@@ -11,6 +11,7 @@ There is no fixed price list. A project starts with an email that describes the 
 - [Resume](https://www.ongundemirag.com/resume): education, work experience, languages, frameworks and tools
 - [FAQ](https://www.ongundemirag.com/faq): project types, technologies, cost, how to start and remote work
 - [Contact](https://www.ongundemirag.com/contact): email address, profiles and what to include in a message
+- [Press kit](https://www.ongundemirag.com/press): facts, portrait, logo and screenshots for journalists
 
 ## Services
 
@@ -21,15 +22,33 @@ There is no fixed price list. A project starts with an email that describes the 
 - [Browser automation](https://www.ongundemirag.com/services/browser-automation): tasks a program can take over with Python and Selenium
 - [Web3 apps](https://www.ongundemirag.com/services/web3-apps): wallets, ERC-20 and ERC-721 tokens, and when a database is better
 
-## Free tool
+## Free tool and template
 
+- [Free project brief template](https://www.ongundemirag.com/resources/project-brief-template): a page to fill in before asking developers for a quote, opens in Word
 - [Automation time calculator](https://www.ongundemirag.com/resources/automation-time-calculator): hours a repeated task costs and when automating it pays back
 
 ## Guides
 
+- [The complete guide to a company website](https://www.ongundemirag.com/resources/company-website-guide): eleven chapters from the first idea to upkeep, for small companies
 - [What to prepare before you hire a web developer](https://www.ongundemirag.com/resources/prepare-a-web-project): six points to write down before asking for a quote
 - [When is it worth automating a task?](https://www.ongundemirag.com/resources/when-to-automate-a-task): how to decide whether a repeated task should be automated
 - [Should you update or rebuild your website?](https://www.ongundemirag.com/resources/update-or-rebuild-a-website): signs for each choice and what to protect before a rebuild
+
+## Glossary
+
+- [Glossary](https://www.ongundemirag.com/glossary): twelve words from web projects in simple language
+- [API](https://www.ongundemirag.com/glossary/api): a door that a program opens for other programs
+- [Browser automation](https://www.ongundemirag.com/glossary/browser-automation): a program that uses a website the way a person does
+- [CMS](https://www.ongundemirag.com/glossary/cms): the part of a website where people change texts without code
+- [CRM](https://www.ongundemirag.com/glossary/crm): a shared place for contacts, messages and offers
+- [Crypto wallet](https://www.ongundemirag.com/glossary/crypto-wallet): an app that keeps the secret keys for a blockchain
+- [Domain name](https://www.ongundemirag.com/glossary/domain-name): the address of a website
+- [Hosting](https://www.ongundemirag.com/glossary/hosting): the place where the files of a website are stored
+- [Redirect](https://www.ongundemirag.com/glossary/redirect): sends visitors from an old address to a new one
+- [Responsive design](https://www.ongundemirag.com/glossary/responsive-design): one website that adapts to every screen
+- [Sitemap](https://www.ongundemirag.com/glossary/sitemap): a list of the pages for search engines
+- [Smart contract](https://www.ongundemirag.com/glossary/smart-contract): a small program stored on a blockchain
+- [Web app](https://www.ongundemirag.com/glossary/web-app): a program that runs in the browser
 
 ## Turkish
 

@@ -1,10 +1,12 @@
 import Link from "next/link";
+import ShortAnswer from "../../components/ShortAnswer";
 import TextPage from "../../components/TextPage";
 import { PAGES } from "../../lib/site";
 
 const UpdateOrRebuildAWebsite = () => (
   <TextPage>
     <h1 className="text-2xl font-bold">{PAGES["/resources/update-or-rebuild-a-website"].name}</h1>
+    <ShortAnswer path="/resources/update-or-rebuild-a-website" />
     <p>
       An old website is not automatically a bad one. A rebuild costs more and carries more risk than a
       repair, so it needs a clear reason.

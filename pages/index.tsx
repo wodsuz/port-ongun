@@ -4,6 +4,7 @@ import { fadeInUp, stagger, routerAnimation } from "../animations";
 import HomeAction from "../components/HomeAction";
 import PageEnd from "../components/PageEnd";
 import ServiceCard from "../components/ServiceCard";
+import ShortAnswer from "../components/ShortAnswer";
 import { services } from "../data";
 
 const highlights = [
@@ -22,6 +23,7 @@ const index: NextPage = () => {
       animate="animate"
       exit="exit"
     >
+      <ShortAnswer path="/" />
       <p className="my-3 text-base font-medium leading-relaxed text-left sm:text-lg sm:text-justify">
         Software & web developer with an engineering foundation — BSc in
         Electrical and Electronics Engineering and MSc in Mechatronics,

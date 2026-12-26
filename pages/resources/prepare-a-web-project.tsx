@@ -1,13 +1,19 @@
 import Link from "next/link";
+import ShortAnswer from "../../components/ShortAnswer";
 import TextPage from "../../components/TextPage";
 import { PAGES } from "../../lib/site";
 
 const PrepareAWebProject = () => (
   <TextPage>
     <h1 className="text-2xl font-bold">{PAGES["/resources/prepare-a-web-project"].name}</h1>
+    <ShortAnswer path="/resources/prepare-a-web-project" />
     <p>
       A developer can only give a useful quote when the goal is clear. You do not need a technical
-      document. One page with the points below is enough for a good first talk.
+      document. One page with the points below is enough for a good first talk. You can write it into the{" "}
+      <Link href="/resources/project-brief-template" className="underline">
+        free project brief template
+      </Link>
+      .
     </p>
 
     <h2>1. The goal, in one sentence</h2>

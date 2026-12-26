@@ -1,10 +1,12 @@
 import Link from "next/link";
+import ShortAnswer from "../../components/ShortAnswer";
 import TextPage from "../../components/TextPage";
 import { PAGES } from "../../lib/site";
 
 const WhenToAutomateATask = () => (
   <TextPage>
     <h1 className="text-2xl font-bold">{PAGES["/resources/when-to-automate-a-task"].name}</h1>
+    <ShortAnswer path="/resources/when-to-automate-a-task" />
     <p>
       Copying data between two websites, filling in the same form, downloading the same report: a
       script can do many of these jobs. Not every one is worth it. These questions help you decide.

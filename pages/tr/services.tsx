@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ShortAnswer from "../../components/ShortAnswer";
 import TextPage from "../../components/TextPage";
 
 const SERVICES_TR = [
@@ -31,6 +32,7 @@ const SERVICES_TR = [
 
 const Services = () => (
   <TextPage>
+    <ShortAnswer path="/tr/services" />
     <p>
       En sık geliştirdiğim proje türleri bunlar. Her biri için ne gerektiğini ve daha basit bir çözümün
       ne zaman yeterli olduğunu kısaca anlattım.

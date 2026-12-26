@@ -1,3 +1,4 @@
+import { GLOSSARY, TERMS } from "./glossary";
 import { langOf, textsOf } from "./i18n";
 
 export const SITE_URL = "https://www.ongundemirag.com";
@@ -89,11 +90,23 @@ export const PAGES: Record<string, { name: string; title: string; description: s
     description:
       "Short practical guides for planning a web project, deciding what to automate, and choosing between updating and rebuilding a website.",
   },
+  "/resources/company-website-guide": {
+    name: "The complete guide to a company website",
+    title: "Company Website: The Complete Guide for Small Firms",
+    description:
+      "Plan a company website from the first idea to upkeep: goal, pages, technical products, costs, choosing a developer, texts, search and launch.",
+  },
   "/resources/prepare-a-web-project": {
     name: "What to prepare before you hire a web developer",
     title: "What to Prepare Before You Hire a Web Developer",
     description:
       "Six points to write down before you ask a web developer for a quote: goal, users, must-haves, what you already have, limits and life after launch.",
+  },
+  "/resources/project-brief-template": {
+    name: "Free project brief template",
+    title: "Free Website Project Brief Template for Word",
+    description:
+      "Free template to describe a website or web app to a developer: goal, users, must-haves, date and budget. Opens in Word, no email address needed.",
   },
   "/resources/when-to-automate-a-task": {
     name: "When is it worth automating a task?",
@@ -112,6 +125,25 @@ export const PAGES: Record<string, { name: string; title: string; description: s
     title: "Should You Update or Rebuild Your Website?",
     description:
       "Clear signs that a website only needs an update, signs that it needs a rebuild, and what to protect before you replace an old site.",
+  },
+  "/glossary": {
+    name: "Glossary",
+    title: "Web Glossary in Simple Words – Ongun Demirağ",
+    description:
+      "Twelve words from web projects in simple language, each with an example: API, CMS, CRM, domain name, hosting, redirect, sitemap and more.",
+  },
+  // The words themselves are in lib/glossary.ts.
+  ...Object.fromEntries(
+    Object.entries(GLOSSARY).map(([path, { name, question, description }]) => [
+      path,
+      { name, title: `${question} – Ongun Demirağ`, description },
+    ])
+  ),
+  "/press": {
+    name: "Press kit",
+    title: "Press Kit – Ongun Demirağ",
+    description:
+      "Press kit for journalists: short description, facts, portrait, logo and project screenshots of Ongun Demirağ to download, and an email contact.",
   },
   "/privacy": {
     name: "Privacy policy",
@@ -171,13 +203,15 @@ export const parentOf = (pathname: string) => {
 };
 
 const RELATED: Record<string, string[]> = {
-  "/": ["/services", "/projects", "/resume", "/faq", "/contact"],
+  "/": ["/services", "/projects", "/resume", "/resources/company-website-guide", "/faq", "/contact"],
   "/projects": ["/services", "/resume", "/resources/when-to-automate-a-task", "/faq", "/contact"],
-  "/services": ["/projects", "/resources", "/faq", "/contact"],
+  "/services": ["/projects", "/resources/company-website-guide", "/resources", "/faq", "/contact"],
   "/resume": ["/projects", "/faq", "/contact"],
-  "/contact": ["/faq", "/resources/prepare-a-web-project", "/projects"],
-  "/faq": ["/resources/prepare-a-web-project", "/projects", "/contact"],
-  "/resources": ["/projects", "/faq", "/contact"],
+  "/contact": ["/faq", "/resources/prepare-a-web-project", "/resources/project-brief-template", "/projects"],
+  "/faq": ["/resources/company-website-guide", "/resources/prepare-a-web-project", "/projects", "/contact"],
+  "/resources": ["/glossary", "/projects", "/faq", "/contact"],
+  "/glossary": ["/resources", "/resources/company-website-guide", "/faq", "/contact"],
+  "/press": ["/projects", "/resume", "/contact"],
   "/privacy": ["/terms", "/contact"],
   "/terms": ["/privacy", "/contact"],
   "/tr": ["/tr/services", "/tr/faq", "/tr/contact"],
@@ -188,6 +222,8 @@ const RELATED: Record<string, string[]> = {
 
 /** Pages worth reading after this one. An article leads to the other articles, a service to the other services. */
 export const relatedTo = (pathname: string) => {
+  // A word links similar words in its text already.
+  if (TERMS.includes(pathname)) return ["/glossary", "/resources/company-website-guide", "/contact"];
   const siblings = SERVICES.includes(pathname) ? SERVICES : ARTICLES;
   return RELATED[pathname] ?? [...siblings.filter((path) => path !== pathname), "/contact"];
 };

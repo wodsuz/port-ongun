@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350" font-family="Segoe UI, Noto Sans, Arial, sans-serif" role="img" aria-labelledby="title description">
+  <title id="title">A 10-minute task can cost 15 working days a year</title>
+  <desc id="description">120 squares stand for 120 hours a year. 32 of them are the time to build and look after an automation in the first year. 88 of them are saved.</desc>
+  <defs>
+    <linearGradient id="brand"><stop stop-color="#7928ca"/><stop offset="1" stop-color="#ff0080"/></linearGradient>
+    <pattern id="spent" x="90" y="500" width="60" height="60" patternUnits="userSpaceOnUse"><rect x="5" y="5" width="50" height="50" rx="8" fill="#a3adba"/></pattern>
+    <pattern id="saved" x="90" y="500" width="60" height="60" patternUnits="userSpaceOnUse"><rect x="5" y="5" width="50" height="50" rx="8" fill="#7928ca"/></pattern>
+  </defs>
+  <rect width="1080" height="1350" fill="url(#brand)"/>
+  <rect x="40" y="40" width="1000" height="1270" rx="32" fill="#ffffff"/>
+
+  <text x="95" y="150" font-size="60" font-weight="700" fill="#16181d">A 10-minute task can cost</text>
+  <text x="95" y="235" font-size="68" font-weight="700" fill="#7928ca">15 working days a year</text>
+  <text x="95" y="315" font-size="30" fill="#354358">10 minutes × 60 times a month × 12 months = 120 hours</text>
+  <text x="95" y="362" font-size="30" fill="#354358">120 hours ÷ 8 hours a day = 15 working days</text>
+  <text x="95" y="460" font-size="30" font-weight="700" fill="#16181d">Each square is one of these 120 hours</text>
+
+  <!-- 4 columns of 8 hours: 20 to build it and 12 to look after it. -->
+  <rect x="90" y="500" width="240" height="480" fill="url(#spent)"/>
+  <!-- 11 columns of 8 hours: 88 saved. -->
+  <rect x="330" y="500" width="660" height="480" fill="url(#saved)"/>
+
+  <rect x="95" y="1020" width="36" height="36" rx="6" fill="#a3adba"/>
+  <text x="150" y="1049" font-size="32" fill="#354358">32 hours: 20 to build it, 12 to look after it</text>
+  <rect x="95" y="1078" width="36" height="36" rx="6" fill="#7928ca"/>
+  <text x="150" y="1107" font-size="32" font-weight="700" fill="#354358">88 hours saved in the first year</text>
+
+  <rect x="95" y="1160" width="120" height="6" rx="3" fill="url(#brand)"/>
+  <text x="95" y="1215" font-size="30" fill="#354358">An example, not an average. Calculate your own task:</text>
+  <text x="95" y="1262" font-size="30" font-weight="700" fill="#7928ca">ongundemirag.com/resources</text>
+</svg>

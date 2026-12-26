@@ -1,9 +1,11 @@
 import Link from "next/link";
+import ShortAnswer from "../../components/ShortAnswer";
 import TextPage from "../../components/TextPage";
 import { PAGES, SERVICES } from "../../lib/site";
 
 const Services = () => (
   <TextPage>
+    <ShortAnswer path="/services" />
     <p>
       These are the kinds of projects I build most often. Each page explains what such a project needs,
       when a simpler solution is enough, and which of my projects show it.

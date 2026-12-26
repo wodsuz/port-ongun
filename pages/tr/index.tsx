@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ShortAnswer from "../../components/ShortAnswer";
 import TextPage from "../../components/TextPage";
 
 const highlights = [
@@ -33,6 +34,7 @@ const strengths = [
 
 const Home = () => (
   <TextPage>
+    <ShortAnswer path="/tr" />
     <p className="text-base font-medium sm:text-lg">
       Mühendislik temeli olan bir yazılım ve web geliştiriciyim. Elektrik ve Elektronik Mühendisliği
       lisansım ve Poznan Teknoloji Üniversitesi&apos;nden Mekatronik, Robotik ve Otomasyon Mühendisliği
