@@ -41,3 +41,41 @@ export const QUESTIONS: IQuestion[] = [
       "I am based in Poland and work remotely, with experience in teams in Europe and the USA. We can work together in English.",
   },
 ];
+
+/** The same questions for the Turkish FAQ page. */
+export const QUESTIONS_TR: IQuestion[] = [
+  {
+    question: "Ne tür projeler yapıyorsunuz?",
+    answer:
+      "Kurumsal web siteleri, web uygulamaları, yönetim panelleri, pazaryerleri, tarayıcı ve iş akışı otomasyonu ve bir web sitesi ile diğer sistemler arasındaki bağlantılar.",
+    link: { href: "/tr/services", text: "Hizmetlere bakın" },
+  },
+  {
+    question: "Hangi teknolojilerle çalışıyorsunuz?",
+    answer:
+      "Web siteleri ve uygulamalar için çoğunlukla Next.js, React, TypeScript ve Tailwind CSS, otomasyon için Selenium ile birlikte Python.",
+    link: { href: "/resume", text: "Tüm beceri ve araçlar (İngilizce)" },
+  },
+  {
+    question: "Bir proje ne kadara mal olur?",
+    answer:
+      "Bu, neyin yapılacağına bağlıdır, bu yüzden sabit bir fiyat listesi yok. İhtiyacınızı kısaca anlatın ve teklif isteyin.",
+    link: { href: "/tr/contact", text: "Teklif isteyin" },
+  },
+  {
+    question: "Nasıl başlıyoruz?",
+    answer:
+      "Hedefinizi, varsa mevcut web sitenizin adresini ve düşündüğünüz tarihi içeren bir e-posta gönderin. Ardından, iş başlamadan önce kapsam üzerinde anlaşırız.",
+    link: { href: "/tr/contact", text: "İletişim sayfasına gidin" },
+  },
+  {
+    question: "Mevcut bir siteyi veya uygulamayı geliştirebilir misiniz?",
+    answer:
+      "Evet. Hızı ve güvenilirliği artırmak ve eski kodu adım adım güncel teknolojiye taşımak da buna dahildir.",
+  },
+  {
+    question: "Nerede yaşıyorsunuz, uzaktan çalışıyor musunuz?",
+    answer:
+      "Polonya'da yaşıyorum ve uzaktan çalışıyorum. Avrupa ve ABD'deki ekiplerle deneyimim var. Birlikte İngilizce çalışabiliriz.",
+  },
+];

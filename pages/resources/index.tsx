@@ -15,6 +15,13 @@ const Resources = () => (
         <p className="mt-1">{PAGES[path].description}</p>
       </section>
     ))}
+    <p>
+      Do you use a feed reader? Follow new guides with the{" "}
+      <a href="/feed.xml" className="underline">
+        RSS feed
+      </a>
+      .
+    </p>
   </TextPage>
 );
 

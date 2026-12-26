@@ -18,6 +18,9 @@ test("every page sends the security headers", async () => {
   assert.match(sent["Strict-Transport-Security"], /max-age=\d{8}/);
   assert.equal(sent["X-Content-Type-Options"], "nosniff");
   assert.equal(sent["X-Frame-Options"], "SAMEORIGIN");
+  assert.equal(sent["Referrer-Policy"], "strict-origin-when-cross-origin");
+  assert.equal(sent["Cross-Origin-Opener-Policy"], "same-origin");
+  assert.match(sent["Permissions-Policy"], /camera=\(\).*microphone=\(\).*geolocation=\(\)/);
   assert.match(
     sent["Content-Security-Policy-Report-Only"],
     /script-src [^;]*https:\/\/ai-project-manager\.ongun-demirag\.workers\.dev/

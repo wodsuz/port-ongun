@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { useRouter } from "next/router";
+import { textsOf } from "../lib/i18n";
 import { breadcrumbsOf } from "../lib/site";
 
 const Breadcrumbs = () => {
@@ -8,7 +9,7 @@ const Breadcrumbs = () => {
   if (!steps.length) return null;
 
   return (
-    <nav aria-label="Breadcrumb" className="px-4 pb-2 text-sm sm:px-6">
+    <nav aria-label={textsOf(pathname).breadcrumb} className="px-4 pb-2 text-sm sm:px-6">
       <ol className="flex flex-wrap gap-x-2">
         {steps.map(({ name, path }) =>
           path === pathname ? (

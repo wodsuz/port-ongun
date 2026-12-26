@@ -1,7 +1,7 @@
-import { QUESTIONS } from "./faq";
-import { breadcrumbsOf, SITE_URL } from "./site";
+import { QUESTIONS, QUESTIONS_TR } from "./faq";
+import { breadcrumbsOf, PAGES, SERVICES, SITE_URL } from "./site";
 
-/** Search engine data for what this page really shows: its breadcrumbs and, on the FAQ page, its questions. */
+/** Search engine data for what this page really shows: its breadcrumbs, its service or its questions. */
 export const pageDataOf = (pathname: string) => {
   const data: Record<string, unknown>[] = [];
 
@@ -18,10 +18,20 @@ export const pageDataOf = (pathname: string) => {
     });
   }
 
-  if (pathname === "/faq") {
+  if (SERVICES.includes(pathname)) {
+    data.push({
+      "@type": "Service",
+      name: PAGES[pathname].name,
+      description: PAGES[pathname].description,
+      url: `${SITE_URL}${pathname}`,
+      provider: { "@id": `${SITE_URL}/#person` },
+    });
+  }
+
+  if (pathname === "/faq" || pathname === "/tr/faq") {
     data.push({
       "@type": "FAQPage",
-      mainEntity: QUESTIONS.map(({ question, answer }) => ({
+      mainEntity: (pathname === "/faq" ? QUESTIONS : QUESTIONS_TR).map(({ question, answer }) => ({
         "@type": "Question",
         name: question,
         acceptedAnswer: { "@type": "Answer", text: answer },

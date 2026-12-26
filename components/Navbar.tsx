@@ -1,7 +1,8 @@
 import { useState, useEffect, FunctionComponent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
-import { ARTICLES, PAGES } from "../lib/site";
+import { textsOf } from "../lib/i18n";
+import { PAGES, parentOf } from "../lib/site";
 
 const NavItem: FunctionComponent<{
   active: string;
@@ -19,10 +20,8 @@ const NavItem: FunctionComponent<{
   ) : null;
 };
 
-const isArticle = (pathname: string) => ARTICLES.includes(pathname);
-
 const tabOf = (pathname: string) =>
-  PAGES[isArticle(pathname) ? "/resources" : pathname]?.name ?? { "/payment": "Payment", "/pay": "Payment" }[pathname] ?? "";
+  PAGES[parentOf(pathname) ?? pathname]?.name ?? { "/payment": "Payment", "/pay": "Payment" }[pathname] ?? "";
 
 const Navbar = () => {
   const { pathname } = useRouter();
@@ -32,8 +31,8 @@ const Navbar = () => {
   useEffect(() => {
     setActive(tabOf(pathname));
   }, [pathname]);
-  // Articles and error pages show their own title as the main heading.
-  const Heading = !active || isArticle(pathname) ? "p" : "h1";
+  // Articles, service pages and error pages show their own title as the main heading.
+  const Heading = !active || parentOf(pathname) ? "p" : "h1";
   return (
     <div className="flex items-center justify-between gap-2 px-3 py-3 my-2 sm:px-5 sm:my-3">
       <Heading className="text-lg font-bold border-b-2 sm:text-xl md:text-2xl border-primary">
@@ -41,19 +40,9 @@ const Navbar = () => {
       </Heading>
 
       <div className="flex text-sm font-normal sm:text-base md:text-xl">
-        <NavItem active={active} setActive={setActive} name="About" route="/" />
-        <NavItem
-          active={active}
-          setActive={setActive}
-          name="Resume"
-          route="/resume"
-        />
-        <NavItem
-          active={active}
-          setActive={setActive}
-          name="Projects"
-          route="/projects"
-        />
+        {textsOf(pathname).menu.map(({ name, route }) => (
+          <NavItem key={route} active={active} setActive={setActive} name={name} route={route} />
+        ))}
       </div>
     </div>
   );

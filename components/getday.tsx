@@ -1,16 +1,19 @@
 import React, { useEffect, useState } from "react";
 import Head from "next/head";
 import { useRouter } from "next/router";
+import { langOf, versionsOf } from "../lib/i18n";
 import { pageDataOf } from "../lib/pageData";
-import { DESCRIPTION, PAGES, SITE_URL } from "../lib/site";
+import { DESCRIPTION, PAGES, shareImageOf, SITE_URL } from "../lib/site";
 
-const OG_IMAGE = `${SITE_URL}/images/Propic/ongun0.jpg`;
+const PHOTO = `${SITE_URL}/images/Propic/ongun0.jpg`;
 
 export const Getday = () => {
   const { pathname } = useRouter();
   const page = PAGES[pathname] ?? PAGES["/"];
   const listed = pathname in PAGES;
   const pageUrl = pathname === "/" || !listed ? `${SITE_URL}/` : `${SITE_URL}${pathname}`;
+  const ownImage = Boolean(process.env.SHARE_IMAGES);
+  const image = ownImage ? `${SITE_URL}${shareImageOf(listed ? pathname : "/")}` : PHOTO;
   const month = new Date().getMonth() + 1;
   const year = new Date().getFullYear();
   const title = `${page.title} | ${month}/${year}`;
@@ -24,7 +27,7 @@ export const Getday = () => {
         url: SITE_URL,
         name: "Ongun Demirağ",
         description: DESCRIPTION,
-        inLanguage: "en",
+        inLanguage: ["en", "tr"],
       },
       {
         "@type": "Person",
@@ -32,7 +35,7 @@ export const Getday = () => {
         name: "Ongun Demirağ",
         alternateName: "Ongun Demirag",
         url: SITE_URL,
-        image: OG_IMAGE,
+        image: PHOTO,
         jobTitle: "Software & Web Developer",
         description: DESCRIPTION,
         email: "mailto:ongun@ongundemirag.com",
@@ -83,20 +86,27 @@ export const Getday = () => {
       <meta name="author" content="Ongun Demirağ" />
       <meta name="robots" content={listed ? "index, follow" : "noindex"} />
       <link rel="canonical" href={pageUrl} />
+      {versionsOf(pathname).map(({ lang, path }) => (
+        <link key={lang} rel="alternate" hrefLang={lang} href={`${SITE_URL}${path}`} />
+      ))}
+
+      <link rel="alternate" type="application/rss+xml" title={PAGES["/resources"].title} href={`${SITE_URL}/feed.xml`} />
 
       <meta property="og:type" content="website" />
       <meta property="og:site_name" content="Ongun Demirağ" />
-      <meta property="og:locale" content="en_US" />
+      <meta property="og:locale" content={langOf(pathname) === "tr" ? "tr_TR" : "en_US"} />
       <meta property="og:url" content={pageUrl} />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={page.description} />
-      <meta property="og:image" content={OG_IMAGE} />
-      <meta property="og:image:alt" content="Ongun Demirağ profile photo" />
+      <meta property="og:image" content={image} />
+      {ownImage && <meta property="og:image:width" content="1200" />}
+      {ownImage && <meta property="og:image:height" content="630" />}
+      <meta property="og:image:alt" content={ownImage ? page.title : "Ongun Demirağ profile photo"} />
 
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={page.description} />
-      <meta name="twitter:image" content={OG_IMAGE} />
+      <meta name="twitter:image" content={image} />
 
       <script
         type="application/ld+json"

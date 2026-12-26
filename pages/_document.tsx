@@ -1,10 +1,11 @@
 import Document, { Html, Head, Main, NextScript } from "next/document";
 import Favicon from "../components/Favicon";
+import { langOf } from "../lib/i18n";
 
 class MyDocument extends Document {
   render() {
     return (
-      <Html lang="en">
+      <Html lang={langOf(this.props.__NEXT_DATA__.page)}>
         <Head>
           <meta charSet="utf-8" />
           <meta

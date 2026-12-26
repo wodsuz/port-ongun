@@ -6,7 +6,7 @@ const analyticsEnabled = Boolean(process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID);
 
 const Privacy = () => (
   <TextPage>
-    <p>Last updated: 25 December 2026</p>
+    <p>Last updated: 26 December 2026</p>
     <p>
       This page explains which data this website uses and why. Ongun Demirağ, based in Poland, is
       responsible for it. For any question or request, write to{" "}
@@ -34,6 +34,10 @@ const Privacy = () => (
         <p>
           This website uses Google Analytics to see which pages are read and how visitors find them.
           It sets cookies whose names start with _ga and sends data about your visit to Google.
+        </p>
+        <p>
+          The home page may show one of two texts on its main button. Google Analytics counts how often
+          each text is shown and clicked, so the clearer one can stay.
         </p>
       </>
     ) : null}
@@ -65,6 +69,7 @@ const Privacy = () => (
     <h2>Stored in your browser</h2>
     <ul className="text-list">
       <li>Your choice of light or dark theme</li>
+      <li>A note that you have seen the offer on a guide or service page, so it is not shown again</li>
       {adsEnabled ? <li>Your choice about ad cookies</li> : null}
       <li>
         A sign-in cookie for the private payment page. It is set only after the right password and

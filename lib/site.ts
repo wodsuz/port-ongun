@@ -1,3 +1,5 @@
+import { langOf, textsOf } from "./i18n";
+
 export const SITE_URL = "https://www.ongundemirag.com";
 export const CONTACT_EMAIL = "ongun@ongundemirag.com";
 
@@ -13,7 +15,7 @@ export const DESCRIPTION =
 
 /**
  * Every public page: its short name, and its own title and description, so search engines list all of them.
- * Add new pages to public/sitemap.xml as well.
+ * Add new pages to public/sitemap.xml and public/llms.txt as well (guides also to public/feed.xml), and update a page's lastmod date there when its content changes.
  */
 export const PAGES: Record<string, { name: string; title: string; description: string }> = {
   "/": {
@@ -45,6 +47,42 @@ export const PAGES: Record<string, { name: string; title: string; description: s
     description:
       "Answers to common questions before a web or automation project: what I build, technologies, cost, how to start, existing websites and remote work.",
   },
+  "/services": {
+    name: "Services",
+    title: "Web Development & Automation Services – Ongun Demirağ",
+    description:
+      "Company websites, web apps, online shops, browser automation and Web3 apps: what each kind of project needs, with real examples by Ongun Demirağ.",
+  },
+  "/services/company-websites": {
+    name: "Company websites",
+    title: "Company Websites with Next.js – Ongun Demirağ",
+    description:
+      "What a company website needs, when a website builder is enough, and seven company sites built with Next.js as real examples.",
+  },
+  "/services/web-apps-and-dashboards": {
+    name: "Web apps and dashboards",
+    title: "Custom Web Apps & Dashboards – Ongun Demirağ",
+    description:
+      "When a custom web app beats spreadsheets, what to decide before it is built, and real dashboards and apps made with React and Next.js.",
+  },
+  "/services/online-shops-and-marketplaces": {
+    name: "Online shops and marketplaces",
+    title: "Online Shop & Marketplace Development – Ongun Demirağ",
+    description:
+      "The difference between an online shop and a marketplace, what payments need, when a standard shop system is enough, and real examples.",
+  },
+  "/services/browser-automation": {
+    name: "Browser automation",
+    title: "Browser Automation with Python & Selenium – Ongun Demirağ",
+    description:
+      "Which browser tasks a program can take over, which ones it should not, and real automation tools built with Python, Selenium and extensions.",
+  },
+  "/services/web3-apps": {
+    name: "Web3 apps",
+    title: "Web3 App Development, MetaMask & NFT – Ongun Demirağ",
+    description:
+      "Websites and apps that connect to MetaMask and ERC-20 or ERC-721 tokens: what visitors need to see, and when a normal database is better.",
+  },
   "/resources": {
     name: "Resources",
     title: "Web Project & Automation Guides – Ongun Demirağ",
@@ -62,6 +100,12 @@ export const PAGES: Record<string, { name: string; title: string; description: s
     title: "When Is It Worth Automating a Task?",
     description:
       "How to decide whether a repeated computer task should be automated: time saved, fixed steps, official connections, website rules and failures.",
+  },
+  "/resources/automation-time-calculator": {
+    name: "Automation time calculator",
+    title: "Free Automation Time Calculator: Is It Worth It?",
+    description:
+      "Free calculator without an account: enter how long a repeated task takes and see the hours a year, the time saved and when automating it pays back.",
   },
   "/resources/update-or-rebuild-a-website": {
     name: "Should you update or rebuild your website?",
@@ -81,29 +125,78 @@ export const PAGES: Record<string, { name: string; title: string; description: s
     description:
       "Terms for using ongundemirag.com: what the website is for, how you may use its content, links to other websites, and liability.",
   },
+  // Turkish pages. lib/i18n.ts connects them to the English ones.
+  "/tr": {
+    name: "Hakkımda",
+    title: "Ongun Demirağ – Yazılım ve Web Geliştirici",
+    description:
+      "Ongun Demirağ, Polonya'da yaşayan yazılım ve web geliştirici. Next.js, React ve Python ile web siteleri, uygulamalar ve otomasyon araçları geliştiriyor.",
+  },
+  "/tr/services": {
+    name: "Hizmetler",
+    title: "Web Geliştirme ve Otomasyon Hizmetleri – Ongun Demirağ",
+    description:
+      "Kurumsal web siteleri, web uygulamaları, online mağazalar, tarayıcı otomasyonu ve Web3 uygulamaları: her proje türü için gerekenler ve gerçek örnekler.",
+  },
+  "/tr/faq": {
+    name: "Sık sorulan sorular",
+    title: "Web Projesi Öncesi Sorular – Ongun Demirağ",
+    description:
+      "Web veya otomasyon projesi öncesinde sık sorulan sorular: proje türleri, teknolojiler, maliyet, başlangıç, mevcut siteler ve uzaktan çalışma.",
+  },
+  "/tr/contact": {
+    name: "İletişim",
+    title: "Ongun Demirağ ile İletişim",
+    description:
+      "Web sitesi, web uygulaması veya otomasyon projeniz için yazılım ve web geliştirici Ongun Demirağ'a e-posta veya LinkedIn üzerinden ulaşın.",
+  },
 };
 
 export const ARTICLES = Object.keys(PAGES).filter((path) => path.startsWith("/resources/"));
+export const SERVICES = Object.keys(PAGES).filter((path) => path.startsWith("/services/"));
+
+/** The picture shown when a page is shared. scripts/share-images.js draws it. */
+export const shareImageOf = (pathname: string) =>
+  `/images/share/${pathname === "/" ? "home" : pathname.slice(1).replace(/\//g, "-")}.png`;
+
+/** The words on that picture. The name is already below them. */
+export const shareTitleOf = (pathname: string) => PAGES[pathname].title.replace(" – Ongun Demirağ", "");
+
+const HOME_PAGES = ["/", "/tr"];
+
+/** The page above this one, such as /resources for an article. Undefined when only a home page is above it. */
+export const parentOf = (pathname: string) => {
+  const parent = pathname.slice(0, pathname.lastIndexOf("/"));
+  return PAGES[parent] && !HOME_PAGES.includes(parent) ? parent : undefined;
+};
 
 const RELATED: Record<string, string[]> = {
-  "/": ["/projects", "/resume", "/faq", "/contact"],
-  "/projects": ["/resume", "/resources/when-to-automate-a-task", "/faq", "/contact"],
+  "/": ["/services", "/projects", "/resume", "/faq", "/contact"],
+  "/projects": ["/services", "/resume", "/resources/when-to-automate-a-task", "/faq", "/contact"],
+  "/services": ["/projects", "/resources", "/faq", "/contact"],
   "/resume": ["/projects", "/faq", "/contact"],
   "/contact": ["/faq", "/resources/prepare-a-web-project", "/projects"],
   "/faq": ["/resources/prepare-a-web-project", "/projects", "/contact"],
   "/resources": ["/projects", "/faq", "/contact"],
   "/privacy": ["/terms", "/contact"],
   "/terms": ["/privacy", "/contact"],
+  "/tr": ["/tr/services", "/tr/faq", "/tr/contact"],
+  "/tr/services": ["/tr", "/tr/faq", "/tr/contact"],
+  "/tr/faq": ["/tr", "/tr/services", "/tr/contact"],
+  "/tr/contact": ["/tr", "/tr/services", "/tr/faq"],
 };
 
-/** Pages worth reading after this one. An article leads to the other articles. */
-export const relatedTo = (pathname: string) =>
-  RELATED[pathname] ?? [...ARTICLES.filter((path) => path !== pathname), "/contact"];
+/** Pages worth reading after this one. An article leads to the other articles, a service to the other services. */
+export const relatedTo = (pathname: string) => {
+  const siblings = SERVICES.includes(pathname) ? SERVICES : ARTICLES;
+  return RELATED[pathname] ?? [...siblings.filter((path) => path !== pathname), "/contact"];
+};
 
 /** The way from the home page to this page. Empty on the home page and on pages that are not public. */
 export const breadcrumbsOf = (pathname: string) => {
-  if (pathname === "/" || !PAGES[pathname]) return [];
-  const steps = [{ name: "Home", path: "/" }];
-  if (ARTICLES.includes(pathname)) steps.push({ name: PAGES["/resources"].name, path: "/resources" });
+  if (HOME_PAGES.includes(pathname) || !PAGES[pathname]) return [];
+  const steps = [{ name: textsOf(pathname).home, path: langOf(pathname) === "tr" ? "/tr" : "/" }];
+  const parent = parentOf(pathname);
+  if (parent) steps.push({ name: PAGES[parent].name, path: parent });
   return [...steps, { name: PAGES[pathname].name, path: pathname }];
 };

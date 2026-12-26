@@ -14,7 +14,11 @@ const WhenToAutomateATask = () => (
     <p>
       Multiply the minutes for one run by the number of runs in a year. Compare that with the time to
       build the automation and to look after it. A five-minute task done once a month rarely pays
-      back. The same task done twenty times a day often does.
+      back. The same task done twenty times a day often does. The free{" "}
+      <Link href="/resources/automation-time-calculator" className="underline">
+        automation time calculator
+      </Link>{" "}
+      does the sum for you.
     </p>
 
     <h2>Are the steps always the same?</h2>

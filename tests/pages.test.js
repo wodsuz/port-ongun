@@ -7,10 +7,15 @@ const { createElement } = require("react");
 const { renderToStaticMarkup } = require("react-dom/server");
 const { RouterContext } = require("next/dist/shared/lib/router-context.shared-runtime");
 
-const { PAGES, SITE_URL, SOCIAL_PROFILES } = require("../lib/site.ts");
+const { projects } = require("../data.ts");
+const { SERVICE_PAGES } = require("../lib/services.ts");
+const { ARTICLES, CONTACT_EMAIL, PAGES, SERVICES, shareImageOf, SITE_URL, SOCIAL_PROFILES } = require("../lib/site.ts");
 const { pageDataOf } = require("../lib/pageData.ts");
 const Breadcrumbs = require("../components/Breadcrumbs.tsx").default;
 const Footer = require("../components/Footer.tsx").default;
+const LanguageLink = require("../components/LanguageLink.tsx").default;
+const Navbar = require("../components/Navbar.tsx").default;
+const { langOf, otherVersionOf, versionsOf } = require("../lib/i18n.ts");
 
 const root = path.join(__dirname, "..");
 const paths = Object.keys(PAGES);
@@ -36,10 +41,52 @@ test("the sitemap lists every public page", () => {
   assert.deepEqual(listed.sort(), paths.map((pathname) => `${SITE_URL}${pathname}`).sort());
 });
 
+test("every page in the sitemap has the date of its last change", () => {
+  const sitemap = fs.readFileSync(path.join(root, "public/sitemap.xml"), "utf8");
+  for (const [entry, loc] of sitemap.matchAll(/<url>\s*<loc>(.*?)<\/loc>[\s\S]*?<\/url>/g)) {
+    const [, date] = entry.match(/<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/) ?? [];
+    assert.ok(date && !Number.isNaN(Date.parse(date)), loc);
+  }
+});
+
+test("llms.txt describes the site and links only pages that exist", () => {
+  const text = fs.readFileSync(path.join(root, "public/llms.txt"), "utf8");
+  assert.match(text, /^# .+\n\n> .+/);
+  const links = [...text.matchAll(/\]\((.*?)\)/g)].map((match) => match[1].replace(SITE_URL, ""));
+  assert.deepEqual(links.sort(), paths.filter((pathname) => pathname !== "/resources").sort());
+});
+
+test("the feed lists every guide, newest first", () => {
+  const feed = fs.readFileSync(path.join(root, "public/feed.xml"), "utf8");
+  const items = [...feed.matchAll(/<item>[\s\S]*?<\/item>/g)].map(([item]) => ({
+    title: item.match(/<title>(.*?)<\/title>/)[1],
+    path: item.match(/<link>(.*?)<\/link>/)[1].replace(SITE_URL, ""),
+    date: Date.parse(item.match(/<pubDate>(.*?)<\/pubDate>/)[1]),
+  }));
+  assert.deepEqual(items.map((item) => item.path).sort(), [...ARTICLES].sort());
+  for (const item of items) assert.equal(item.title, PAGES[item.path].name);
+  assert.deepEqual(items.map(({ date }) => date), items.map(({ date }) => date).sort((a, b) => b - a));
+});
+
+test("security.txt has the contact address and has not expired", () => {
+  const text = fs.readFileSync(path.join(root, "public/.well-known/security.txt"), "utf8");
+  assert.ok(text.includes(`Contact: mailto:${CONTACT_EMAIL}`));
+  // Fails once the date has passed: check the address, then set a date less than a year ahead.
+  assert.ok(Date.parse(text.match(/^Expires: (.+)$/m)[1]) > Date.now());
+});
+
 test("every public page exists and shows its content", () => {
   for (const pathname of paths) {
     const page = require(fileOf(pathname)).default;
     assert.ok(render(page, pathname).length > 500, pathname);
+  }
+});
+
+test("every public page has at least 120 words of its own in the HTML", () => {
+  for (const pathname of paths) {
+    const html = render(require(fileOf(pathname)).default, pathname);
+    const words = html.replace(/<[^>]+>/g, " ").split(/\s+/).filter((word) => /\p{L}/u.test(word));
+    assert.ok(words.length >= 120, `${pathname}: ${words.length} words`);
   }
 });
 
@@ -58,13 +105,60 @@ test("every public page can be shared with its own address", () => {
   }
 });
 
+const noPictures = !fs.existsSync(path.join(root, "public/images/share")) && "run npm run share-images first";
+
+test("every public page has its own sharing picture of 1200 by 630", { skip: noPictures }, () => {
+  for (const pathname of paths) {
+    const picture = fs.readFileSync(path.join(root, "public", shareImageOf(pathname)));
+    // Width and height are at a fixed place in every PNG file.
+    assert.deepEqual([picture.readUInt32BE(16), picture.readUInt32BE(20)], [1200, 630], pathname);
+  }
+  assert.equal(new Set(paths.map(shareImageOf)).size, paths.length);
+});
+
 test("every link between pages leads to a page that exists", () => {
   for (const pathname of paths) {
     const html = render(require(fileOf(pathname)).default, pathname);
     const links = [...html.matchAll(/href="(\/[^"]*)"/g)].map((match) => match[1]);
     const others = new Set(links.filter((href) => href !== pathname));
     assert.ok(others.size >= 2, `${pathname} links ${others.size} other pages`);
-    for (const href of links) assert.ok(PAGES[href], `${pathname} links ${href}`);
+    for (const href of links) {
+      assert.ok(PAGES[href] || fs.existsSync(path.join(root, "public", href)), `${pathname} links ${href}`);
+    }
+  }
+});
+
+test("pages in two languages point to each other", () => {
+  for (const pathname of paths.filter((item) => langOf(item) === "tr")) {
+    const versions = versionsOf(pathname);
+    assert.deepEqual(versions.map(({ lang }) => lang), ["en", "tr"], pathname);
+    assert.equal(versions[1].path, pathname);
+    assert.ok(PAGES[versions[0].path], pathname);
+    assert.equal(otherVersionOf(pathname).path, versions[0].path);
+    assert.equal(otherVersionOf(versions[0].path).path, pathname);
+  }
+  assert.deepEqual(versionsOf("/resume"), []);
+  assert.deepEqual(otherVersionOf("/resume"), { lang: "tr", path: "/tr" });
+});
+
+test("menus, footer and language link lead to pages that exist, in the language of the page", () => {
+  for (const pathname of ["/", "/tr"]) {
+    const html = [Navbar, Footer, Breadcrumbs, LanguageLink].map((part) => render(part, pathname)).join("");
+    for (const [, href] of html.matchAll(/href="(\/[^"]*)"/g)) assert.ok(PAGES[href], href);
+    assert.equal(html.includes("Hizmetler"), pathname === "/tr");
+  }
+  assert.ok(render(Breadcrumbs, "/tr/faq").includes('href="/tr"'));
+});
+
+test("every service page shows real projects", () => {
+  assert.deepEqual(Object.keys(SERVICE_PAGES).sort(), [...SERVICES].sort());
+  for (const [pathname, { projects: ids }] of Object.entries(SERVICE_PAGES)) {
+    const html = render(require(fileOf(pathname)).default, pathname);
+    assert.ok(ids.length > 0, pathname);
+    for (const id of ids) {
+      const project = projects.find((item) => item.id === id);
+      assert.ok(project && html.includes(project.name), `${pathname}: project ${id}`);
+    }
   }
 });
 

@@ -1,6 +1,7 @@
 import { FunctionComponent, ReactNode } from "react";
 import { motion } from "framer-motion";
 import { routerAnimation } from "../animations";
+import Offer from "./Offer";
 import PageEnd from "./PageEnd";
 
 /** Frame for the pages that are mostly text. */
@@ -13,6 +14,7 @@ const TextPage: FunctionComponent<{ children: ReactNode }> = ({ children }) => (
     exit="exit"
   >
     {children}
+    <Offer />
     <PageEnd />
   </motion.div>
 );

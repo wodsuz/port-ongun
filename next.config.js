@@ -1,3 +1,6 @@
+const fs = require("node:fs");
+const path = require("node:path");
+
 const VISIT_COUNTER = "https://ai-project-manager.ongun-demirag.workers.dev";
 
 // Report-only: browsers list problems in their console and block nothing.
@@ -22,11 +25,18 @@ const securityHeaders = [
   { key: "Content-Security-Policy-Report-Only", value: contentSecurityPolicy },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
 ];
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // Shared pages show the profile photo until "npm run share-images" has drawn their own pictures.
+  env: {
+    SHARE_IMAGES: fs.existsSync(path.join(__dirname, "public/images/share")) ? "yes" : "",
+  },
   // Local public images work reliably on Cloudflare Workers without the Images binding.
   images: {
     unoptimized: true,
@@ -60,10 +70,10 @@ const nextConfig = {
       { source: "/:path*", headers: securityHeaders },
       { source: "/", headers: cached },
       {
-        source: "/:page(projects|resume|contact|faq|resources|privacy|terms)",
+        source: "/:page(projects|resume|contact|faq|services|resources|privacy|terms|tr)",
         headers: cached,
       },
-      { source: "/resources/:article", headers: cached },
+      { source: "/:section(services|resources|tr)/:page", headers: cached },
       // Answers from the server, such as payment details, are never stored.
       { source: "/api/:path*", headers: [{ key: "Cache-Control", value: "no-store" }] },
     ];

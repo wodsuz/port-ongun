@@ -1,0 +1,44 @@
+# Ongun Demirağ
+
+> Software and web developer based in Poland, working remotely with teams in Europe and the USA. Builds company websites, web apps, dashboards, marketplaces and automation tools with Next.js, React, TypeScript and Python.
+
+There is no fixed price list. A project starts with an email that describes the goal: ongun@ongundemirag.com
+
+## Main pages
+
+- [About](https://www.ongundemirag.com/): background, experience and what he builds
+- [Projects](https://www.ongundemirag.com/projects): websites, apps and automation tools, each with a short description
+- [Resume](https://www.ongundemirag.com/resume): education, work experience, languages, frameworks and tools
+- [FAQ](https://www.ongundemirag.com/faq): project types, technologies, cost, how to start and remote work
+- [Contact](https://www.ongundemirag.com/contact): email address, profiles and what to include in a message
+
+## Services
+
+- [All services](https://www.ongundemirag.com/services): overview of the kinds of projects
+- [Company websites](https://www.ongundemirag.com/services/company-websites): what they need and when a website builder is enough
+- [Web apps and dashboards](https://www.ongundemirag.com/services/web-apps-and-dashboards): when a custom app beats spreadsheets
+- [Online shops and marketplaces](https://www.ongundemirag.com/services/online-shops-and-marketplaces): the difference between them, and payments
+- [Browser automation](https://www.ongundemirag.com/services/browser-automation): tasks a program can take over with Python and Selenium
+- [Web3 apps](https://www.ongundemirag.com/services/web3-apps): wallets, ERC-20 and ERC-721 tokens, and when a database is better
+
+## Free tool
+
+- [Automation time calculator](https://www.ongundemirag.com/resources/automation-time-calculator): hours a repeated task costs and when automating it pays back
+
+## Guides
+
+- [What to prepare before you hire a web developer](https://www.ongundemirag.com/resources/prepare-a-web-project): six points to write down before asking for a quote
+- [When is it worth automating a task?](https://www.ongundemirag.com/resources/when-to-automate-a-task): how to decide whether a repeated task should be automated
+- [Should you update or rebuild your website?](https://www.ongundemirag.com/resources/update-or-rebuild-a-website): signs for each choice and what to protect before a rebuild
+
+## Turkish
+
+- [Hakkımda](https://www.ongundemirag.com/tr): about page in Turkish
+- [Hizmetler](https://www.ongundemirag.com/tr/services): services in Turkish
+- [Sık sorulan sorular](https://www.ongundemirag.com/tr/faq): FAQ in Turkish
+- [İletişim](https://www.ongundemirag.com/tr/contact): contact page in Turkish
+
+## Optional
+
+- [Privacy policy](https://www.ongundemirag.com/privacy)
+- [Terms of use](https://www.ongundemirag.com/terms)

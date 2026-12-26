@@ -42,7 +42,8 @@ const ProjectCard: FunctionComponent<{
           sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw"
         />
       </button>
-      <p className="my-2 text-center dark:text-white">{name}</p>
+      <h2 className="my-2 text-center dark:text-white">{name}</h2>
+      <p className="mb-1 text-sm text-gray-700 dark:text-gray-300">{description}</p>
 
       {showDetail === id && (
         <div className="absolute top-0 left-0 z-10 grid w-full h-auto p-2 text-black bg-gray-100 rounded-lg md:p-10 md:grid-cols-2 gap-x-12 dark:text-white dark:bg-dark-100">

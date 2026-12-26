@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { NextPage } from "next";
 import { fadeInUp, stagger, routerAnimation } from "../animations";
+import HomeAction from "../components/HomeAction";
 import PageEnd from "../components/PageEnd";
 import ServiceCard from "../components/ServiceCard";
 import { services } from "../data";
@@ -33,6 +34,8 @@ const index: NextPage = () => {
         <span className="font-semibold text-primary dark:text-[#b98cf0]">TypeScript</span>, and{" "}
         <span className="font-semibold text-primary dark:text-[#b98cf0]">Python</span>.
       </p>
+
+      <HomeAction />
 
       <p className="mb-3 text-sm leading-relaxed text-left text-gray-700 sm:text-base sm:text-justify dark:text-gray-300">
         Currently Senior Customer Support Engineer at Web Scribble (USA,

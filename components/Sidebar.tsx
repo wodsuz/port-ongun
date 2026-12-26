@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import { useRouter } from "next/router";
 import { useTheme } from "next-themes";
 
 import {
@@ -15,12 +16,15 @@ import { MdOutlineLocationOn } from "react-icons/md";
 
 import AdConsent from "./AdConsent";
 import { DisplayDate } from "./getday";
+import LanguageLink from "./LanguageLink";
 import { trackContactConversion } from "../lib/adConversion";
+import { textsOf } from "../lib/i18n";
 
 const photo = (n: number) => `/images/Propic/ongun${n}.webp`;
 
 const Sidebar = () => {
   const { theme, setTheme } = useTheme();
+  const texts = textsOf(useRouter().pathname);
   // The server and the first paint show the same photo; a random one follows once the page has loaded.
   const [imgPath, setImgPath] = useState(photo(1));
   useEffect(() => {
@@ -52,7 +56,7 @@ const Sidebar = () => {
 
       <div className="flex items-center justify-center px-2 py-1 my-3 text-sm bg-gray-300 rounded-full dark:bg-dark-200">
         <FaFileCode className="w-7 h-7 " />{" "}
-        <p className="px-3"> Software & Web Developer </p>
+        <p className="px-3"> {texts.job} </p>
       </div>
 
       <a
@@ -63,7 +67,7 @@ const Sidebar = () => {
       >
         <GiDiploma className="w-8 h-8" />
         <div className="px-3">
-          Certificates & Skills
+          {texts.certificates}
           <span className="block max-w-0 group-hover:max-w-full transition-all duration-1000 h-0.5 bg-primary"></span>
         </div>
       </a>
@@ -76,7 +80,7 @@ const Sidebar = () => {
       >
         <FaDownload className="w-7 h-7 " />{" "}
         <div className="px-3">
-          Download Resume{" "}
+          {texts.resume}{" "}
           <span className="block max-w-0 group-hover:max-w-full transition-all duration-1000 h-0.5 bg-primary"></span>
         </div>
       </a>
@@ -133,7 +137,7 @@ const Sidebar = () => {
       <div className="py-4 my-5 bg-gray-200 rounded-lg dark:bg-dark-200">
         <div className="flex items-center justify-center space-x-2">
           <MdOutlineLocationOn />
-          <span> Poland, Europe</span>
+          <span> {texts.place}</span>
         </div>
         <p className="my-2 text-md lg:text-xs 2xl:text-sm">
           {" "}
@@ -147,7 +151,7 @@ const Sidebar = () => {
       </div>
       {/* Email and Theme buttons */}
       <button
-        aria-label="Email me now!"
+        aria-label={texts.email}
         type="button"
         className="w-10/12 px-5 py-2 text-sm text-white rounded-full px-15 bg-gradient-to-r from-indigo-purple to-indigo-red hover:scale-105"
         onClick={() => {
@@ -155,16 +159,17 @@ const Sidebar = () => {
           window.open("mailto:ongun@ongundemirag.com");
         }}
       >
-        Email me now!
+        {texts.email}
       </button>
       <button
-        aria-label="Toggle theme!"
+        aria-label={texts.theme}
         type="button"
         onClick={changeTheme}
         className="w-10/12 px-5 py-2 my-2 text-sm text-white rounded-full bg-gradient-to-r from-indigo-purple to-indigo-red hover:scale-105"
       >
-        Toggle theme!
+        {texts.theme}
       </button>
+      <LanguageLink />
       <DisplayDate />
       <AdConsent />
     </div>

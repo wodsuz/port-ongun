@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/router";
+import { textsOf } from "../lib/i18n";
 import { PAGES, SITE_URL } from "../lib/site";
 
 const buttonClass = "px-3 py-1 bg-gray-200 rounded-full dark:bg-dark-200 hover:underline";
@@ -15,6 +16,7 @@ const ShareButtons = () => {
 
   const page = PAGES[pathname];
   if (!page) return null;
+  const texts = textsOf(pathname);
 
   const url = `${SITE_URL}${pathname}`;
   const encodedUrl = encodeURIComponent(url);
@@ -28,15 +30,15 @@ const ShareButtons = () => {
   const copyLink = async () => {
     try {
       await navigator.clipboard.writeText(url);
-      setMessage("Link copied");
+      setMessage(texts.copied);
     } catch {
-      setMessage(`Copy this link: ${url}`);
+      setMessage(`${texts.copyFailed} ${url}`);
     }
   };
 
   return (
-    <section aria-label="Share this page" className="flex flex-wrap items-center gap-2 text-sm">
-      <span className="font-semibold">Share this page</span>
+    <section aria-label={texts.share} className="flex flex-wrap items-center gap-2 text-sm">
+      <span className="font-semibold">{texts.share}</span>
       {canShare ? (
         <button
           type="button"
@@ -44,7 +46,7 @@ const ShareButtons = () => {
           // Closing the share window without sharing is not an error.
           onClick={() => navigator.share({ title: page.title, text: page.title, url }).catch(() => {})}
         >
-          Share
+          {texts.shareButton}
         </button>
       ) : null}
       {links.map(({ name, href }) => (
@@ -53,14 +55,14 @@ const ShareButtons = () => {
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`Share on ${name}`}
+          aria-label={texts.shareOn(name)}
           className={buttonClass}
         >
           {name}
         </a>
       ))}
       <button type="button" className={buttonClass} onClick={copyLink}>
-        Copy link
+        {texts.copy}
       </button>
       <span role="status">{message}</span>
     </section>

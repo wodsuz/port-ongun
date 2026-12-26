@@ -33,6 +33,11 @@ const Projects = () => {
       animate="animate"
       exit="exit"
     >
+      <p className="px-3 pt-1 leading-relaxed">
+        Company websites, web apps, marketplaces and automation tools I have built since 2018, mostly
+        with Next.js, React, TypeScript and Python. Choose a technology to filter the list, or open a
+        picture for the links and details.
+      </p>
       <ProjectsNavbar
         handlerFilterCategory={handlerfilterCategory}
         active={active}

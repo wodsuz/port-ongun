@@ -89,6 +89,23 @@ The sign-up form in the footer stays hidden until all three settings exist on th
 
 Brevo asks each person to confirm by email first. Keep the unsubscribe link in every campaign.
 
+# Home page experiment
+
+The main button on the home page has two texts (`lib/homeExperiment.ts`). While `NEXT_PUBLIC_GA_MEASUREMENT_ID` is set, half of the visits see each one. Nothing is stored on the visitor's device.
+
+1. In Google Analytics, add `home_version` as a custom dimension for events.
+2. For each version, divide the number of `home_version_click` events by the number of `home_version_shown` events.
+3. Wait until each version has at least 100 clicks, or eight weeks have passed. With fewer clicks the difference is probably chance.
+4. Set `NEXT_PUBLIC_HOME_VERSION` to `a` or `b` and build again. Everyone then sees the winner and the experiment stops.
+
+# Telling search engines about changes
+
+When you change a page, set its `lastmod` date in `public/sitemap.xml`. `npm run deploy` then sends the pages changed in the last 3 days to IndexNow (Bing and others; Google does not take part). If you deploy in another way, run `npm run indexnow` afterwards. `npm run indexnow -- --all` sends every page.
+
+# Sharing pictures
+
+`npm run share-images` draws a picture with the title of each page into `public/images/share`. Commit that folder. Until it exists, shared pages show the profile photo. Run it again after you add a page or change a title in `lib/site.ts`.
+
 # Tests
 
 `npm test`
