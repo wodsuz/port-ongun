@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Prices from "../../components/Prices";
 import ShortAnswer from "../../components/ShortAnswer";
 import TextPage from "../../components/TextPage";
 import { PAGES, SERVICES } from "../../lib/site";
@@ -20,6 +21,7 @@ const Services = () => (
         <p className="mt-1">{PAGES[path].description}</p>
       </section>
     ))}
+    <Prices />
     <p>
       Is your project not on this list?{" "}
       <Link href="/contact" className="underline">

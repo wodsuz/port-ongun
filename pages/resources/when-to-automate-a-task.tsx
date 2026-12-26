@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ProjectLinks from "../../components/ProjectLinks";
 import ShortAnswer from "../../components/ShortAnswer";
 import TextPage from "../../components/TextPage";
 import { PAGES } from "../../lib/site";
@@ -55,8 +56,12 @@ const WhenToAutomateATask = () => (
       Extend it only when they match.
     </p>
 
+    <h2>Two examples from my own projects</h2>
+    <p>Both take over steps that people otherwise repeat by hand many times:</p>
+    <ProjectLinks ids={[3, 10]} />
+
     <p>
-      You can see automation tools I have built among{" "}
+      You can see more automation tools I have built among{" "}
       <Link href="/projects" className="underline">
         my projects
       </Link>

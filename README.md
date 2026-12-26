@@ -89,6 +89,32 @@ The sign-up form in the footer stays hidden until all three settings exist on th
 
 Brevo asks each person to confirm by email first. Keep the unsubscribe link in every campaign.
 
+Brevo is also the one place for contacts and what they agreed to. Before you set the three settings, create these contact attributes in Brevo (Contacts, Settings, Contact attributes). The form fills them in with every sign-up:
+
+- `CONSENT_TEXT` (text): the exact words the person agreed to, from `lib/newsletter.ts`
+- `CONSENT_DATE` (date): the day of the sign-up
+- `CONSENT_PAGE` (text): the page the person was on
+
+Add people you know from emails or meetings only when they agreed to it, and fill in the same three attributes by hand.
+
+# Prices
+
+The price section on `/services` stays hidden until at least one price is set. Write each one the way visitors should see it, with the currency (public values, read at build time):
+
+- `NEXT_PUBLIC_PRICE_COMPANY_WEBSITE`: where a company website starts
+- `NEXT_PUBLIC_PRICE_WEB_APP`: where a web app or dashboard starts
+- `NEXT_PUBLIC_PRICE_AUTOMATION`: where a browser automation starts
+
+Read what each plan includes in `lib/prices.ts` first. Visitors will hold you to it.
+
+# Live chat
+
+The chat button below the email button stays hidden until this setting exists (a public value, read at build time):
+
+- `NEXT_PUBLIC_CRISP_WEBSITE_ID`: the website ID from Crisp (Settings, Website Settings, Setup instructions)
+
+Crisp loads only after a visitor clicks the button. In Crisp, set your hours, so visitors are asked for an email address when you are away.
+
 # Home page experiment
 
 The main button on the home page has two texts (`lib/homeExperiment.ts`). While `NEXT_PUBLIC_GA_MEASUREMENT_ID` is set, half of the visits see each one. Nothing is stored on the visitor's device.

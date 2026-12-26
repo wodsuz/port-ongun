@@ -7,7 +7,7 @@ Draft for Ongun. No account was created and nothing was posted. The website link
 | Field | Text |
 | --- | --- |
 | Name | Ongun Demirağ |
-| Bio (up to 160 characters) | Software and web developer in Poland. Company websites and automation tools with Next.js, React and Python. I share what I build, and what I would not build. |
+| Bio (up to 160 characters) | Software and web developer in Poland. Company websites, web apps, marketplaces and automation tools with Next.js, React, TypeScript and Python. (The bio in `bio.md`) |
 | Link | https://www.ongundemirag.com |
 | Location | Poland |
 | Picture | `public/images/Propic/ongun0.jpg` |

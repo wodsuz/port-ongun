@@ -1,8 +1,11 @@
 import { FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/router";
+import { CONSENT_TEXT } from "../lib/newsletter";
 
 // Shows nothing until the newsletter settings exist on the server.
 const Newsletter = () => {
+  const { pathname } = useRouter();
   const [enabled, setEnabled] = useState(false);
   const [email, setEmail] = useState("");
   const [consent, setConsent] = useState(false);
@@ -28,7 +31,7 @@ const Newsletter = () => {
       const response = await fetch("/api/newsletter", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, consent, website }),
+        body: JSON.stringify({ email, consent, website, page: pathname }),
       });
       if (response.ok) {
         setDone(true);
@@ -86,8 +89,7 @@ const Newsletter = () => {
               className="mt-1"
             />
             <span>
-              I agree to receive emails from Ongun Demirağ about web development and automation. I
-              can stop at any time with the unsubscribe link in every email. See the{" "}
+              {CONSENT_TEXT} See the{" "}
               <Link href="/privacy" className="underline">
                 privacy policy
               </Link>

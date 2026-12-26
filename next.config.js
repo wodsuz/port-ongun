@@ -8,11 +8,12 @@ const VISIT_COUNTER = "https://ai-project-manager.ongun-demirag.workers.dev";
 // The pages are built ahead of time, so their inline scripts (theme, analytics) need 'unsafe-inline'.
 const contentSecurityPolicy = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline' ${VISIT_COUNTER} https://www.googletagmanager.com https://googleads.g.doubleclick.net https://www.googleadservices.com`,
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://googleads.g.doubleclick.net https://www.google.com",
-  "font-src 'self' data:",
-  `connect-src 'self' ${VISIT_COUNTER} https://www.googletagmanager.com https://*.google-analytics.com https://stats.g.doubleclick.net https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com https://www.googleadservices.com https://www.google.com`,
+  `script-src 'self' 'unsafe-inline' ${VISIT_COUNTER} https://www.googletagmanager.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://client.crisp.chat`,
+  "style-src 'self' 'unsafe-inline' https://client.crisp.chat",
+  "img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://googleads.g.doubleclick.net https://www.google.com https://*.crisp.chat",
+  "font-src 'self' data: https://client.crisp.chat",
+  "media-src 'self' https://client.crisp.chat",
+  `connect-src 'self' ${VISIT_COUNTER} https://www.googletagmanager.com https://*.google-analytics.com https://stats.g.doubleclick.net https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com https://www.googleadservices.com https://www.google.com https://*.crisp.chat wss://*.relay.crisp.chat`,
   "frame-src https://td.doubleclick.net https://www.googletagmanager.com",
   "object-src 'none'",
   "base-uri 'self'",
@@ -29,6 +30,13 @@ const securityHeaders = [
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
 ];
+
+/** Each printed thing has its own address, so its visits can be counted, and leads to this page. */
+const PRINTED = {
+  "/card": "/",
+  "/flyer": "/resources/automation-time-calculator",
+  "/sticker": "/",
+};
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -61,6 +69,12 @@ const nextConfig = {
         destination: "https://www.ongundemirag.com/:path*",
         permanent: true,
       },
+      // Short addresses for QR codes on paper (docs/marketing/print.md). Keep each one for as long as the paper is in use.
+      ...Object.entries(PRINTED).map(([source, page]) => ({
+        source,
+        destination: `${page}?utm_source=${source.slice(1)}&utm_medium=print`,
+        permanent: false,
+      })),
     ];
   },
   async headers() {

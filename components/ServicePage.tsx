@@ -1,15 +1,14 @@
 import { FunctionComponent } from "react";
 import Link from "next/link";
+import ProjectLinks from "./ProjectLinks";
 import ShortAnswer from "./ShortAnswer";
 import TextPage from "./TextPage";
-import { projects } from "../data";
 import { SERVICE_PAGES } from "../lib/services";
 import { PAGES } from "../lib/site";
 
 /** One kind of work: what it needs, when it fits, and the projects that show it. */
 const ServicePage: FunctionComponent<{ path: string }> = ({ path }) => {
   const { intro, sections, projects: ids, guide } = SERVICE_PAGES[path];
-  const examples = ids.map((id) => projects.find((project) => project.id === id)).filter(Boolean);
 
   return (
     <TextPage>
@@ -31,21 +30,8 @@ const ServicePage: FunctionComponent<{ path: string }> = ({ path }) => {
         </section>
       ))}
 
-      <h2>{examples.length > 1 ? "Projects of this kind" : "A project of this kind"}</h2>
-      <ul className="text-list">
-        {examples.map(({ id, name, description, deployed_url }) => (
-          <li key={id}>
-            {deployed_url ? (
-              <a href={deployed_url} target="_blank" rel="noopener noreferrer" className="font-semibold underline">
-                {name}
-              </a>
-            ) : (
-              <span className="font-semibold">{name}</span>
-            )}
-            : {description}
-          </li>
-        ))}
-      </ul>
+      <h2>{ids.length > 1 ? "Projects of this kind" : "A project of this kind"}</h2>
+      <ProjectLinks ids={ids} />
 
       <p>
         Read next:{" "}

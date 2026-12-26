@@ -9,8 +9,8 @@ Draft for Ongun. No account was created and nothing was posted. The website link
 | Field | Text |
 | --- | --- |
 | Name | Ongun Demirağ · Web developer |
-| Bio (up to 150 characters) | Websites and automation for technical companies. Engineer and web developer in Poland. Free guides and templates below. |
-| Link | https://www.ongundemirag.com/resources |
+| Bio (up to 150 characters) | Software and web developer in Poland. Company websites, web apps, marketplaces and automation tools with Next.js, React, TypeScript and Python. (The bio in `bio.md`) |
+| Link | https://www.ongundemirag.com |
 | Picture | `public/images/Propic/ongun0.jpg` |
 
 ## Nine posts to start with
@@ -25,7 +25,7 @@ Post them within three weeks. Together they fill the first three rows of the pro
 | 4 | Carousel, 4 pictures | Kuzeyind, Kzy Rubber, Barkher, engineering company | "Four company websites, four kinds of products. What they share: you see at once what the company makes." |
 | 5 | Reel | Clip 5 from `shorts.md` | "An API is a door. Which two programs of yours should have one?" |
 | 6 | Picture | Screenshot of SebPro | "My two worlds in one project: electrical engineering and the web. SebPro is a CAD workspace in the browser." |
-| 7 | Carousel, 6 pictures | One point of the project brief on each | "Six points to write down before you ask for a quote. The template is free, link in the profile." |
+| 7 | Carousel, 6 pictures | One point of the project brief on each | "Six points to write down before you ask for a quote. The template is free, on my website under Resources." |
 | 8 | Reel | Clip 4 from `shorts.md` | "Sometimes the honest advice is: do not hire me." |
 | 9 | Photo | Your desk while you work | "Behind every simple page there is a page full of crossed-out ideas." |
 

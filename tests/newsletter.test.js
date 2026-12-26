@@ -3,6 +3,7 @@ const { afterEach, beforeEach, test } = require("node:test");
 const assert = require("node:assert/strict");
 
 const newsletter = require("../pages/api/newsletter.ts").default;
+const { CONSENT_TEXT } = require("../lib/newsletter.ts");
 
 const savedEnv = { ...process.env };
 const savedFetch = global.fetch;
@@ -42,6 +43,17 @@ test("a sign-up with consent asks for a confirmation email", async () => {
   assert.match(sent[0].url, /doubleOptinConfirmation$/);
   assert.equal(sent[0].body.email, "a@example.com");
   assert.deepEqual(sent[0].body.includeListIds, [3]);
+});
+
+test("what a person agreed to is kept with the contact", async () => {
+  await signUp({ email: "a@example.com", consent: true, page: "/faq" });
+  const { CONSENT_DATE, ...rest } = sent[0].body.attributes;
+  assert.deepEqual(rest, { CONSENT_TEXT, CONSENT_PAGE: "/faq" });
+  assert.match(CONSENT_DATE, /^\d{4}-\d{2}-\d{2}$/);
+
+  // Only real pages are passed on, not whatever a visitor sends.
+  await signUp({ email: "a@example.com", consent: true, page: "<b>x</b>" });
+  assert.equal("CONSENT_PAGE" in sent[1].body.attributes, false);
 });
 
 test("nothing is sent without consent, with a bad address, from another site or by a form filler", async () => {

@@ -1,12 +1,13 @@
 import TextPage from "../components/TextPage";
 import { adsEnabled } from "../lib/adConversion";
+import { chatEnabled } from "../lib/chat";
 import { CONTACT_EMAIL } from "../lib/site";
 
 const analyticsEnabled = Boolean(process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID);
 
 const Privacy = () => (
   <TextPage>
-    <p>Last updated: 26 December 2026</p>
+    <p>Last updated: 27 December 2026</p>
     <p>
       This page explains which data this website uses and why. Ongun Demirağ, based in Poland, is
       responsible for it. For any question or request, write to{" "}
@@ -59,11 +60,24 @@ const Privacy = () => (
       project. They are kept for as long as that needs, or as long as the law requires.
     </p>
 
+    {chatEnabled ? (
+      <>
+        <h2>Live chat</h2>
+        <p>
+          The chat is run by Crisp. It loads only after you click the chat button. Crisp then handles
+          your messages, technical data such as your IP address, and an email address if you give one.
+          It sets cookies, so your conversation is still there when you come back. The messages are used
+          to answer you.
+        </p>
+      </>
+    ) : null}
+
     <h2>Newsletter</h2>
     <p>
       If you sign up for the newsletter, your email address is stored with Brevo, the service that
-      sends the emails. You join the list only after you confirm your address. This is based on your
-      consent. You can withdraw it at any time with the unsubscribe link in every email.
+      sends the emails. The text you agreed to, the date and the page you were on are stored with it,
+      as proof of your consent. You join the list only after you confirm your address. This is based
+      on your consent. You can withdraw it at any time with the unsubscribe link in every email.
     </p>
 
     <h2>Stored in your browser</h2>
@@ -71,6 +85,7 @@ const Privacy = () => (
       <li>Your choice of light or dark theme</li>
       <li>A note that you have seen the offer on a guide or service page, so it is not shown again</li>
       {adsEnabled ? <li>Your choice about ad cookies</li> : null}
+      {chatEnabled ? <li>Cookies from Crisp, once you open the chat</li> : null}
       <li>
         A sign-in cookie for the private payment page. It is set only after the right password and
         ends after 8 hours.
@@ -79,8 +94,8 @@ const Privacy = () => (
 
     <h2>Why this is allowed</h2>
     <p>
-      Running, protecting and improving the website is a legitimate interest. Answering your email is
-      a step towards an agreement you asked for, or a legitimate interest. The newsletter
+      Running, protecting and improving the website is a legitimate interest. Answering your
+      {chatEnabled ? " email or chat message" : " email"} is a step towards an agreement you asked for, or a legitimate interest. The newsletter
       {adsEnabled ? " and ad cookies need" : " needs"} your consent.
     </p>
 

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ProjectLinks from "../../components/ProjectLinks";
 import ShortAnswer from "../../components/ShortAnswer";
 import TextPage from "../../components/TextPage";
 import { PAGES } from "../../lib/site";
@@ -143,6 +144,8 @@ const CompanyWebsiteGuide = () => (
       </Link>{" "}
       explains what selling online adds.
     </p>
+    <p>Three custom company sites I have built, for three kinds of products:</p>
+    <ProjectLinks ids={[9, 27, 13]} />
 
     <Chapter id="cost" />
     <p>

@@ -3,6 +3,7 @@ import { NextPage } from "next";
 import { fadeInUp, stagger, routerAnimation } from "../animations";
 import HomeAction from "../components/HomeAction";
 import PageEnd from "../components/PageEnd";
+import ProjectNumbers from "../components/ProjectNumbers";
 import ServiceCard from "../components/ServiceCard";
 import ShortAnswer from "../components/ShortAnswer";
 import { services } from "../data";
@@ -79,6 +80,7 @@ const index: NextPage = () => {
           </motion.div>
         ))}
       </motion.div>
+      <ProjectNumbers />
 
       <div className="flex-grow mt-2">
         <h2 className="my-1 text-xl font-semibold tracking-wide">

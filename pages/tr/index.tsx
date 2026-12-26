@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ProjectNumbers from "../../components/ProjectNumbers";
 import ShortAnswer from "../../components/ShortAnswer";
 import TextPage from "../../components/TextPage";
 
@@ -72,6 +73,7 @@ const Home = () => (
         </div>
       ))}
     </div>
+    <ProjectNumbers />
 
     <h2>Neler sunuyorum</h2>
     <div className="grid gap-6 md:grid-cols-2">

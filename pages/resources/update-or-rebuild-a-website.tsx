@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ProjectLinks from "../../components/ProjectLinks";
 import ShortAnswer from "../../components/ShortAnswer";
 import TextPage from "../../components/TextPage";
 import { PAGES } from "../../lib/site";
@@ -41,6 +42,10 @@ const UpdateOrRebuildAWebsite = () => (
       <li>Keep a full copy of the old site and its data</li>
       <li>Note today&apos;s loading speed and number of enquiries, so you can compare later</li>
     </ul>
+
+    <h2>An example from my own projects</h2>
+    <p>This product kept growing step by step, and got a new name on the way:</p>
+    <ProjectLinks ids={[22]} />
 
     <p>
       Are you not sure which one fits?{" "}

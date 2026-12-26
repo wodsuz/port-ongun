@@ -15,6 +15,7 @@ import { GiDiploma } from "react-icons/gi";
 import { MdOutlineLocationOn } from "react-icons/md";
 
 import AdConsent from "./AdConsent";
+import ChatButton from "./ChatButton";
 import { DisplayDate } from "./getday";
 import LanguageLink from "./LanguageLink";
 import { trackContactConversion } from "../lib/adConversion";
@@ -161,6 +162,7 @@ const Sidebar = () => {
       >
         {texts.email}
       </button>
+      <ChatButton />
       <button
         aria-label={texts.theme}
         type="button"

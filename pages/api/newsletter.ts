@@ -1,5 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from "next";
-import { SITE_URL } from "../../lib/site";
+import { CONSENT_TEXT } from "../../lib/newsletter";
+import { PAGES, SITE_URL } from "../../lib/site";
 
 // Newsletter sign-up through Brevo. Off until all three settings exist.
 // Brevo first sends a confirmation email; the address joins the list only after the click in it.
@@ -46,6 +47,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   if (req.body.website) {
     return res.status(200).json({ ok: true });
   }
+  const page = Object.keys(PAGES).find((path) => path === req.body.page);
 
   try {
     const response = await fetch("https://api.brevo.com/v3/contacts/doubleOptinConfirmation", {
@@ -53,6 +55,12 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       headers: { "api-key": settings.apiKey, "Content-Type": "application/json" },
       body: JSON.stringify({
         email,
+        // What this person agreed to, when and on which page. README.md names the fields to create in Brevo.
+        attributes: {
+          CONSENT_TEXT,
+          CONSENT_DATE: new Date().toISOString().slice(0, 10),
+          ...(page && { CONSENT_PAGE: page }),
+        },
         includeListIds: [settings.listId],
         templateId: settings.templateId,
         redirectionUrl: `${SITE_URL}/subscribed`,

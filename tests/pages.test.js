@@ -37,6 +37,31 @@ const fileOf = (pathname) => {
   return [`${base}.tsx`, path.join(base, "index.tsx")].find((file) => fs.existsSync(file));
 };
 
+test("the numbers on both home pages are counted from the project list", () => {
+  for (const pathname of ["/", "/tr"]) {
+    const html = render(require(fileOf(pathname)).default, pathname);
+    const shown = [...html.matchAll(/<dd[^>]*>(\d+)<\/dd>/g)].map((match) => Number(match[1]));
+    assert.equal(shown.length, 4, pathname);
+    assert.equal(shown[0], projects.length, pathname);
+    assert.equal(shown[1], projects.filter((project) => project.deployed_url).length, pathname);
+  }
+});
+
+test("guides link own projects as examples", () => {
+  const examples = {
+    "/resources/when-to-automate-a-task": [3, 10],
+    "/resources/update-or-rebuild-a-website": [22],
+    "/resources/company-website-guide": [9, 27, 13],
+  };
+  for (const [pathname, ids] of Object.entries(examples)) {
+    const html = render(require(fileOf(pathname)).default, pathname);
+    for (const id of ids) {
+      const { deployed_url } = projects.find((project) => project.id === id);
+      assert.ok(deployed_url && html.includes(`href="${deployed_url}"`), `${pathname}: project ${id}`);
+    }
+  }
+});
+
 test("the sitemap lists every public page", () => {
   const sitemap = fs.readFileSync(path.join(root, "public/sitemap.xml"), "utf8");
   const listed = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
