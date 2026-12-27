@@ -5,6 +5,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { createElement } = require("react");
 const { renderToStaticMarkup } = require("react-dom/server");
+const { HeadManagerContext } = require("next/dist/shared/lib/head-manager-context.shared-runtime");
 const { RouterContext } = require("next/dist/shared/lib/router-context.shared-runtime");
 
 const { projects } = require("../data.ts");
@@ -17,6 +18,7 @@ const Breadcrumbs = require("../components/Breadcrumbs.tsx").default;
 const Footer = require("../components/Footer.tsx").default;
 const LanguageLink = require("../components/LanguageLink.tsx").default;
 const Navbar = require("../components/Navbar.tsx").default;
+const { Getday } = require("../components/getday.tsx");
 const { langOf, otherVersionOf, versionsOf } = require("../lib/i18n.ts");
 
 const root = path.join(__dirname, "..");
@@ -217,6 +219,22 @@ test("pages in two languages point to each other", () => {
   }
   assert.deepEqual(versionsOf("/resume"), []);
   assert.deepEqual(otherVersionOf("/resume"), { lang: "tr", path: "/tr" });
+});
+
+test("language links in the head name both languages, and English as the default", () => {
+  const languageLinksOf = (pathname) => {
+    let tags = [];
+    const value = { mountedInstances: new Set(), updateHead: (head) => (tags = head) };
+    render(() => createElement(HeadManagerContext.Provider, { value }, createElement(Getday)), pathname);
+    assert.ok(tags.some(({ props }) => props.rel === "canonical"), pathname);
+    return tags.filter(({ props }) => props.hrefLang).map(({ props }) => [props.hrefLang, props.href]);
+  };
+  for (const pathname of paths) {
+    const versions = versionsOf(pathname);
+    const expected = versions.map(({ lang, path }) => [lang, `${SITE_URL}${path}`]);
+    if (versions.length) expected.push(["x-default", `${SITE_URL}${versions[0].path}`]);
+    assert.deepEqual(languageLinksOf(pathname).sort(), expected.sort(), pathname);
+  }
 });
 
 test("menus, footer and language link lead to pages that exist, in the language of the page", () => {

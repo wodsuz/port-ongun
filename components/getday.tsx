@@ -12,7 +12,9 @@ export const Getday = () => {
   const page = PAGES[pathname] ?? PAGES["/"];
   const listed = pathname in PAGES;
   const pageUrl = pathname === "/" || !listed ? `${SITE_URL}/` : `${SITE_URL}${pathname}`;
-  const ownImage = Boolean(process.env.SHARE_IMAGES);
+  const versions = versionsOf(pathname);
+  const english = versions.find(({ lang }) => lang === "en");
+  const ownImage =Boolean(process.env.SHARE_IMAGES);
   const image = ownImage ? `${SITE_URL}${shareImageOf(listed ? pathname : "/")}` : PHOTO;
   const month = new Date().getMonth() + 1;
   const year = new Date().getFullYear();
@@ -86,9 +88,11 @@ export const Getday = () => {
       <meta name="author" content="Ongun Demirağ" />
       <meta name="robots" content={listed ? "index, follow" : "noindex"} />
       <link rel="canonical" href={pageUrl} />
-      {versionsOf(pathname).map(({ lang, path }) => (
+      {versions.map(({ lang, path }) => (
         <link key={lang} rel="alternate" hrefLang={lang} href={`${SITE_URL}${path}`} />
       ))}
+      {/* Visitors with any other language get the English page. */}
+      {english && <link key="x-default" rel="alternate" hrefLang="x-default" href={`${SITE_URL}${english.path}`} />}
 
       <link rel="alternate" type="application/rss+xml" title={PAGES["/resources"].title} href={`${SITE_URL}/feed.xml`} />
 
